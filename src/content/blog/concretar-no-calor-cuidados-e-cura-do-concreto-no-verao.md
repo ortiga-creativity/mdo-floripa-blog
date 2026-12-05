@@ -5,7 +5,7 @@ excerpt: Calor, vento e sol forte aceleram a secagem e racham laje, calçada e
   piso. Veja como planejar a concretagem de verão, os cuidados com a água e como
   fazer a cura certa.
 category: Construcao
-image: https://images.pexels.com/photos/40114906/pexels-photo-40114906.jpeg
+image: https://images.pexels.com/photos/3097103/pexels-photo-3097103.jpeg
 author: Equipe MDO Floripa
 published: true
 featured: false
