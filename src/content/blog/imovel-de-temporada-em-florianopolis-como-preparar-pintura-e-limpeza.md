@@ -1,25 +1,42 @@
 ---
-title: "Imóvel de temporada em Florianópolis: como preparar pintura, fachada e limpeza antes do verão"
-excerpt: "Checklist para quem aluga casa ou apartamento por temporada: o que pintar, lavar e consertar antes da alta temporada, na ordem certa e com os equipamentos que aceleram o serviço."
-category: "Construcao"
-image: "https://images.pexels.com/photos/7218579/pexels-photo-7218579.jpeg"
-author: "Equipe MDO Floripa"
+title: "Imóvel de temporada em Florianópolis: como preparar pintura, fachada e
+  limpeza antes do verão"
+excerpt: "Checklist para quem aluga casa ou apartamento por temporada: o que
+  pintar, lavar e consertar antes da alta temporada, na ordem certa e com os
+  equipamentos que aceleram o serviço."
+category: Construcao
+image: https://images.pexels.com/photos/3615725/pexels-photo-3615725.jpeg
+author: Equipe MDO Floripa
 published: true
 featured: false
-pubDate: "2026-11-23"
+pubDate: 2026-11-23
 faq:
-  - q: "O que fazer primeiro para preparar um imóvel de temporada?"
-    a: "Comece pela vistoria: infiltrações, mofo, rachaduras, telhado, calhas, instalações elétricas e hidráulicas. Resolva os reparos antes de pintar e lavar, porque pintura sobre problema de umidade não dura."
-  - q: "Qual o melhor período para pintar antes da temporada?"
-    a: "O ideal é pintar semanas antes da chegada dos hóspedes, com folga para secagem e retoques. Em Florianópolis, o verão traz chuvas fortes e umidade, então planeje a pintura externa em dias secos e acompanhe a previsão."
-  - q: "Posso pintar com o imóvel ocupado por hóspedes?"
-    a: "Não é recomendado: o cheiro, a poeira e o tempo de secagem atrapalham a estadia. Concentre a obra antes da alta temporada ou em intervalos entre reservas."
-  - q: "Que equipamentos ajudam a ganhar tempo na preparação?"
-    a: "Lavadora de alta pressão para fachada, calçada e área externa, lixadeira de parede para preparar a superfície, máquina airless para pintar áreas grandes e andaime para altura. Alugar costuma compensar, porque o uso é de poucos dias."
-  - q: "Como evitar mofo no imóvel que fica fechado fora de temporada?"
-    a: "Ventile, trate infiltrações, mantenha calhas limpas e use tinta adequada para áreas úmidas. Imóvel fechado perto do mar sofre mais com umidade e maresia."
-  - q: "Vale a pena reformar tudo ou só dar um 'refresh'?"
-    a: "Para a maior parte dos imóveis de temporada, pintura, limpeza, iluminação e pequenos reparos já mudam muito a percepção. Reforma maior depende de projeto e orçamento, e deve ser feita bem antes da alta temporada."
+  - q: O que fazer primeiro para preparar um imóvel de temporada?
+    a: "Comece pela vistoria: infiltrações, mofo, rachaduras, telhado, calhas,
+      instalações elétricas e hidráulicas. Resolva os reparos antes de pintar e
+      lavar, porque pintura sobre problema de umidade não dura."
+  - q: Qual o melhor período para pintar antes da temporada?
+    a: O ideal é pintar semanas antes da chegada dos hóspedes, com folga para
+      secagem e retoques. Em Florianópolis, o verão traz chuvas fortes e
+      umidade, então planeje a pintura externa em dias secos e acompanhe a
+      previsão.
+  - q: Posso pintar com o imóvel ocupado por hóspedes?
+    a: "Não é recomendado: o cheiro, a poeira e o tempo de secagem atrapalham a
+      estadia. Concentre a obra antes da alta temporada ou em intervalos entre
+      reservas."
+  - q: Que equipamentos ajudam a ganhar tempo na preparação?
+    a: Lavadora de alta pressão para fachada, calçada e área externa, lixadeira de
+      parede para preparar a superfície, máquina airless para pintar áreas
+      grandes e andaime para altura. Alugar costuma compensar, porque o uso é de
+      poucos dias.
+  - q: Como evitar mofo no imóvel que fica fechado fora de temporada?
+    a: Ventile, trate infiltrações, mantenha calhas limpas e use tinta adequada para
+      áreas úmidas. Imóvel fechado perto do mar sofre mais com umidade e
+      maresia.
+  - q: Vale a pena reformar tudo ou só dar um 'refresh'?
+    a: Para a maior parte dos imóveis de temporada, pintura, limpeza, iluminação e
+      pequenos reparos já mudam muito a percepção. Reforma maior depende de
+      projeto e orçamento, e deve ser feita bem antes da alta temporada.
 ---
 <div class="quick-answer"><p><strong>Resposta rápida:</strong> para preparar um imóvel de temporada, siga esta ordem: <strong>vistoria e reparos → lavagem da fachada e das áreas externas → preparação e pintura → limpeza final</strong>. Faça tudo com antecedência, porque o verão em Florianópolis traz calor, chuvas fortes e umidade. Lavadora, lixadeira de parede, máquina airless e andaime são os equipamentos que mais encurtam o prazo.</p></div>
 <p>Quem aluga casa ou apartamento por temporada sabe: a primeira impressão no anúncio e na chegada do hóspede decide avaliação, diária e reserva. Pintura desgastada, fachada escurecida e mofo derrubam isso rápido. Este checklist organiza <strong>o que fazer, em que ordem e com qual equipamento</strong>, para o imóvel chegar pronto na alta temporada.</p>
