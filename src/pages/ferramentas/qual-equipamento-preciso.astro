@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HelmetIcon from '../../components/HelmetIcon.astro';
+import EquipamentoAssistente from '../../components/EquipamentoAssistente.astro';
+import WhatsAppShare from '../../components/WhatsAppShare.astro';
+import HelpBanner from '../../components/HelpBanner.astro';
+
+const pageUrl = 'https://locacaoequipamentos.blog.br/ferramentas/qual-equipamento-preciso/';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Que equipamento eu preciso?',
+  url: pageUrl,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'pt-BR',
+  description: 'Escolha o serviço da sua obra e veja os equipamentos de locação indicados, os cuidados e os guias certos.',
+  publisher: { '@type': 'Organization', name: 'MDO Floripa - Mestre da Obra Locações' },
+};
+---
+
+<Layout
+  title="Que equipamento eu preciso? Ferramenta para obra e reforma - MDO Floripa"
+  description="Escolha o serviço (pintar, lavar fachada, concretar, quebrar piso, ter energia...) e veja os equipamentos de aluguel indicados, os cuidados e os guias certos."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="breadcrumb"><a href="/">Início</a> / <a href="/ferramentas/">Ferramentas</a> / Que equipamento eu preciso?</span>
+      <div class="hero-badge-row">
+        <HelmetIcon size={24} color="#F5A623" />
+        <span>MDO Floripa</span>
+      </div>
+      <h1>Que equipamento eu preciso?</h1>
+      <p>Escolha o serviço e descubra em segundos quais equipamentos usar, o que cuidar e quais guias ler.</p>
+      <div class="hero-share"><WhatsAppShare title="Que equipamento eu preciso? Ferramenta da MDO Floripa" intro="Olha esta ferramenta para quem vai fazer obra ou reforma:" /></div>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="container">
+      <EquipamentoAssistente heading="h2" />
+      <div class="help-wrap">
+        <HelpBanner origem="Que equipamento eu preciso?" mensagem="Olá! Vi a ferramenta 'Que equipamento eu preciso?' no blog e preciso de ajuda com minha obra." />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  .page-hero {
+    background: linear-gradient(135deg, #1D3557 0%, #376EA5 100%);
+    color: white;
+    padding: 140px 24px 64px;
+  }
+  .breadcrumb { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 16px; display: block; }
+  .breadcrumb a { color: rgba(255,255,255,0.7); transition: color 0.3s; }
+  .breadcrumb a:hover { color: #F5A623; }
+  .hero-badge-row { display: inline-flex; align-items: center; gap: 10px; color: #F5A623; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+  .page-hero h1 { font-size: 44px; font-weight: 900; margin-bottom: 12px; color: white; }
+  .page-hero p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 640px; }
+  .hero-share { margin-top: 20px; }
+
+  .calc-section { padding: 48px 0 64px; }
+  .help-wrap { max-width: 760px; margin: 32px auto 0; }
+
+  @media (max-width: 968px) { .page-hero h1 { font-size: 32px; } }
+  @media (max-width: 600px) { .page-hero h1 { font-size: 26px; } }
+</style>

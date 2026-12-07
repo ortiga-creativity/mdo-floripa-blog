@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HelmetIcon from '../../components/HelmetIcon.astro';
+import EnergiaCalculator from '../../components/EnergiaCalculator.astro';
+import WhatsAppShare from '../../components/WhatsAppShare.astro';
+import HelpBanner from '../../components/HelpBanner.astro';
+
+const pageUrl = 'https://locacaoequipamentos.blog.br/ferramentas/calculadora-de-consumo-de-energia/';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calculadora de Consumo de Energia',
+  url: pageUrl,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'pt-BR',
+  description: 'Calcule quantos kWh e quantos reais cada aparelho da casa gasta por mês e descubra o que mais pesa na conta de luz.',
+  publisher: { '@type': 'Organization', name: 'MDO Floripa - Mestre da Obra Locações' },
+};
+---
+
+<Layout
+  title="Calculadora de Consumo de Energia: quanto cada aparelho gasta - MDO Floripa"
+  description="Informe os aparelhos e as horas de uso e veja o consumo em kWh e o custo mensal de ar-condicionado, chuveiro, geladeira e mais. Descubra o que pesa na conta de luz."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="breadcrumb"><a href="/">Início</a> / <a href="/ferramentas/">Ferramentas</a> / Calculadora de Consumo de Energia</span>
+      <div class="hero-badge-row">
+        <HelmetIcon size={24} color="#F5A623" />
+        <span>MDO Floripa</span>
+      </div>
+      <h1>Calculadora de Consumo de Energia</h1>
+      <p>Veja quanto cada aparelho gasta por mês e descubra o que mais pesa na sua conta de luz, principalmente no verão.</p>
+      <div class="hero-share"><WhatsAppShare title="Calculadora de Consumo de Energia da MDO Floripa" intro="Calcule quanto cada aparelho gasta na conta de luz:" /></div>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="container">
+      <EnergiaCalculator heading="h2" />
+      <p class="read-more">Quer saber como reduzir o consumo? <a href="/blog/como-economizar-energia-eletrica-no-verao/">Leia: Como economizar energia elétrica no verão →</a></p>
+      <div class="help-wrap">
+        <HelpBanner origem="Calculadora de Consumo de Energia" mensagem="Olá! Usei a calculadora de consumo de energia no blog e preciso de ajuda com energia para minha obra ou casa." />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  .page-hero {
+    background: linear-gradient(135deg, #1D3557 0%, #376EA5 100%);
+    color: white;
+    padding: 140px 24px 64px;
+  }
+  .breadcrumb { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 16px; display: block; }
+  .breadcrumb a { color: rgba(255,255,255,0.7); transition: color 0.3s; }
+  .breadcrumb a:hover { color: #F5A623; }
+  .hero-badge-row { display: inline-flex; align-items: center; gap: 10px; color: #F5A623; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+  .page-hero h1 { font-size: 44px; font-weight: 900; margin-bottom: 12px; color: white; }
+  .page-hero p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 640px; }
+  .hero-share { margin-top: 20px; }
+
+  .calc-section { padding: 48px 0 64px; }
+  .read-more { text-align: center; margin-top: 24px; font-size: 15px; color: var(--color-text-muted); }
+  .read-more a { color: var(--color-accent-dark); font-weight: 600; }
+  .help-wrap { max-width: 760px; margin: 32px auto 0; }
+
+  @media (max-width: 968px) { .page-hero h1 { font-size: 32px; } }
+  @media (max-width: 600px) { .page-hero h1 { font-size: 26px; } }
+</style>

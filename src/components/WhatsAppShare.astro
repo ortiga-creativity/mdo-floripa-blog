@@ -1,0 +1,77 @@
+---
+// Botão "Compartilhar no WhatsApp". Abre o WhatsApp com o título e o link da página já escritos.
+// O link leva UTM para o GA4 mostrar quanto tráfego chega por compartilhamento.
+import { waCompartilhar, WA_ICON_PATH } from '../lib/whatsapp';
+
+interface Props {
+  /** Título do que está sendo compartilhado (artigo ou ferramenta). */
+  title: string;
+  /** "hero": só o botão, para o topo da página. "bar": caixa com chamada e botão. */
+  variant?: 'hero' | 'bar';
+  /** Frase que abre a mensagem. */
+  intro?: string;
+}
+const { title, variant = 'hero', intro = 'Olha este guia da MDO Floripa:' } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+url.searchParams.set('utm_source', 'whatsapp');
+url.searchParams.set('utm_medium', 'compartilhar');
+url.searchParams.set('utm_campaign', 'botao_compartilhar');
+const href = waCompartilhar(`${intro} ${title}\n${url.href}`);
+---
+
+{variant === 'bar' ? (
+  <div class="share-bar">
+    <div class="share-bar-text">
+      <strong>Conhece alguém que vai reformar?</strong>
+      <span>Envie este conteúdo pelo WhatsApp e ajude quem está planejando a obra.</span>
+    </div>
+    <a class="wa-share" href={href} target="_blank" rel="noopener noreferrer" data-gtag-event="whatsapp_share">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON_PATH} /></svg>
+      <span>Compartilhar no WhatsApp</span>
+    </a>
+  </div>
+) : (
+  <a class="wa-share" href={href} target="_blank" rel="noopener noreferrer" data-gtag-event="whatsapp_share">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON_PATH} /></svg>
+    <span>Compartilhar no WhatsApp</span>
+  </a>
+)}
+
+<style>
+  .wa-share {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .wa-share:hover { background: #1fb858; transform: translateY(-2px); }
+
+  .share-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: #ECFBF1;
+    border: 1px solid #BFEBD0;
+    border-radius: var(--radius-lg);
+  }
+  .share-bar-text { display: flex; flex-direction: column; gap: 2px; min-width: 220px; flex: 1; }
+  .share-bar-text strong { color: var(--color-primary-dark); font-size: 17px; }
+  .share-bar-text span { color: var(--color-text-muted); font-size: 14px; }
+
+  @media (max-width: 600px) {
+    .wa-share { width: 100%; justify-content: center; }
+  }
+</style>

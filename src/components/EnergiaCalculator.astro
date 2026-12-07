@@ -1,0 +1,215 @@
+---
+import { APARELHOS } from '../lib/energia';
+import '../styles/calculator.css';
+
+interface Props {
+  heading?: 'h1' | 'h2';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+---
+
+<div class="calc-layout" id="calculadora-de-energia">
+  <div class="calc-card">
+    <Heading>Calculadora de Consumo de Energia</Heading>
+    <p class="calc-intro">Informe os aparelhos da casa e as horas de uso por dia. Veja quantos kWh e quantos reais cada um gasta por mês e o que mais pesa na conta de luz.</p>
+
+    <form id="en-form" novalidate>
+      <div class="field-grid">
+        <label class="field"><span>Valor do kWh (R$)</span><input type="number" id="en-tarifa" inputmode="decimal" min="0.1" max="5" step="0.01" value="0.9" /></label>
+        <label class="field"><span>Dias de uso no mês</span><input type="number" id="en-dias" inputmode="numeric" min="1" max="31" step="1" value="30" /></label>
+      </div>
+      <p class="hint">O valor do kWh está na sua conta de luz, na linha de consumo. O número inicial é só um exemplo.</p>
+
+      <div class="en-head" aria-hidden="true">
+        <span>Aparelho</span><span>Qtd.</span><span>Potência (W)</span><span>Horas/dia</span>
+      </div>
+      <div class="en-list">
+        {APARELHOS.map((a) => (
+          <div class="en-row" data-id={a.id}>
+            <span class="en-name">{a.nome}</span>
+            <input type="number" data-f="qtd" inputmode="numeric" min="0" max="50" step="1" value={a.qtd} aria-label={`Quantidade de ${a.nome}`} />
+            {a.kwhMes !== undefined ? (
+              <label class="en-kwh">
+                <input type="number" data-f="kwhMes" inputmode="decimal" min="1" max="500" step="1" value={a.kwhMes} aria-label={`Consumo mensal da ${a.nome} em kWh`} />
+                <small>kWh/mês (etiqueta)</small>
+              </label>
+            ) : (
+              <input type="number" data-f="watts" inputmode="numeric" min="1" max="20000" step="1" value={a.watts} aria-label={`Potência de ${a.nome} em watts`} />
+            )}
+            {a.kwhMes !== undefined ? (
+              <span class="en-fixo">sempre ligada</span>
+            ) : (
+              <input type="number" data-f="horas" inputmode="decimal" min="0" max="24" step="0.1" value={a.horas} aria-label={`Horas de uso por dia de ${a.nome}`} />
+            )}
+          </div>
+        ))}
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="en-verao" />
+        <span>Chuveiro na posição verão (cerca de 30% menos, segundo o Idec)</span>
+      </label>
+    </form>
+
+    <div id="en-vazio" class="alertas" role="status"></div>
+
+    <div id="en-resultado" hidden>
+      <div class="en-total">
+        <div><small>Consumo no mês</small><strong id="en-total-kwh">0 kWh</strong></div>
+        <div><small>Custo estimado</small><strong id="en-total-custo">R$ 0,00</strong></div>
+      </div>
+      <p id="en-maior" class="en-maior"></p>
+
+      <table class="result-table">
+        <thead>
+          <tr><th>Aparelho</th><th class="qtd">kWh/mês</th><th class="qtd">R$/mês</th></tr>
+        </thead>
+        <tbody id="en-tabela"></tbody>
+      </table>
+
+      <div id="en-dicas" class="alertas" role="status"></div>
+      <p id="en-potencia" class="resumo"></p>
+    </div>
+
+    <div class="calc-actions">
+      <a id="en-whatsapp" class="btn-primary btn-wa" href="#" target="_blank" rel="noopener noreferrer" data-gtag-event="whatsapp_click">Falar com a equipe no WhatsApp</a>
+      <a href="/blog/como-economizar-energia-eletrica-no-verao/" class="btn-outline">Dicas para economizar energia</a>
+      <a href="/ferramentas/calculadora-de-gerador/" class="btn-outline">Calculadora de Gerador</a>
+    </div>
+    <p class="disclaimer">Estimativa com potências típicas de mercado: confira a potência na etiqueta de cada aparelho e edite o valor. Ar-condicionado liga e desliga o compressor (ou reduz a potência, nos modelos inverter), então o consumo real pode ser menor que o calculado. Não inclui bandeira tarifária, impostos e taxas da conta. A equipe da MDO Floripa ajuda a dimensionar gerador de reserva para queda de energia.</p>
+  </div>
+</div>
+
+<style>
+  .calc-layout .hint { margin: -4px 0 18px; font-size: 13px; color: var(--color-text-muted); }
+  .calc-layout .en-head,
+  .calc-layout .en-row { display: grid; grid-template-columns: minmax(130px, 1.6fr) 62px 96px 84px; gap: 8px; align-items: center; }
+  .calc-layout .en-head { padding: 0 6px 6px; font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+  .calc-layout .en-list { display: grid; gap: 6px; margin-bottom: 6px; }
+  .calc-layout .en-row { padding: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); }
+  .calc-layout .en-name { font-size: 14px; line-height: 1.3; }
+  .calc-layout .en-row input { width: 100%; padding: 8px; font: inherit; font-size: 15px; text-align: center; border: 1px solid #cfd6de; border-radius: var(--radius-sm); background: white; }
+  .calc-layout .en-row input:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .calc-layout .en-kwh { display: block; }
+  .calc-layout .en-kwh small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.2; color: var(--color-text-muted); text-align: center; }
+  .calc-layout .en-fixo { font-size: 12px; color: var(--color-text-muted); text-align: center; }
+
+  .calc-layout .en-total { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 12px; }
+  .calc-layout .en-total > div { padding: 14px 16px; border-radius: var(--radius-md); background: #FFF6E5; border: 1px solid #F7D9A3; }
+  .calc-layout .en-total small { display: block; font-size: 13px; color: var(--color-text-muted); }
+  .calc-layout .en-total strong { font-size: 26px; color: var(--color-primary-dark); }
+  .calc-layout .en-maior { margin: 0 0 16px; font-size: 15px; }
+
+  @media (max-width: 600px) {
+    .calc-layout .en-head { display: none; }
+    .calc-layout .en-row { grid-template-columns: 1fr 1fr 1fr; }
+    .calc-layout .en-name { grid-column: 1 / -1; font-weight: 700; }
+    .calc-layout .en-total strong { font-size: 21px; }
+  }
+</style>
+
+<script>
+  import { APARELHOS, calcularEnergia, type Entrada } from '../lib/energia';
+  import { waContato } from '../lib/whatsapp';
+
+  const form = document.getElementById('en-form')!;
+  const vazio = document.getElementById('en-vazio')!;
+  const resultado = document.getElementById('en-resultado')!;
+  const totalKwh = document.getElementById('en-total-kwh')!;
+  const totalCusto = document.getElementById('en-total-custo')!;
+  const maior = document.getElementById('en-maior')!;
+  const tabela = document.getElementById('en-tabela')!;
+  const dicas = document.getElementById('en-dicas')!;
+  const potencia = document.getElementById('en-potencia')!;
+  const wa = document.getElementById('en-whatsapp') as HTMLAnchorElement;
+
+  const num = (el: HTMLInputElement | null, min = 0, max = Infinity) => {
+    const n = parseFloat((el?.value ?? '').replace(',', '.'));
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : 0;
+  };
+  const f = (n: number, d = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  function ler(): Entrada[] {
+    return APARELHOS.map((a) => {
+      const row = form.querySelector<HTMLElement>(`.en-row[data-id="${a.id}"]`)!;
+      const campo = (nome: string) => row.querySelector<HTMLInputElement>(`input[data-f="${nome}"]`);
+      return {
+        id: a.id,
+        qtd: num(campo('qtd'), 0, 50),
+        watts: num(campo('watts'), 0, 20000) || a.watts,
+        horas: num(campo('horas'), 0, 24),
+        kwhMes: campo('kwhMes') ? num(campo('kwhMes'), 0, 500) : undefined,
+      };
+    });
+  }
+
+  function td(texto: string, cls?: string) {
+    const c = document.createElement('td');
+    if (cls) c.className = cls;
+    c.textContent = texto;
+    return c;
+  }
+
+  function render() {
+    const tarifa = num(document.getElementById('en-tarifa') as HTMLInputElement, 0.1, 5);
+    const dias = num(document.getElementById('en-dias') as HTMLInputElement, 1, 31);
+    const chuveiroVerao = (document.getElementById('en-verao') as HTMLInputElement).checked;
+    const r = calcularEnergia(ler(), { tarifa, dias, chuveiroVerao });
+
+    vazio.innerHTML = '';
+    if (r.linhas.length === 0 || tarifa <= 0 || dias <= 0) {
+      resultado.hidden = true;
+      const p = document.createElement('p');
+      p.textContent = 'Informe a quantidade e as horas de uso de pelo menos um aparelho, e o valor do kWh.';
+      vazio.appendChild(p);
+      wa.removeAttribute('href');
+      return;
+    }
+    resultado.hidden = false;
+
+    totalKwh.textContent = `${f(r.totalKwh, 0)} kWh`;
+    totalCusto.textContent = brl(r.totalCusto);
+    const m = r.maior!;
+    maior.textContent = `O que mais pesa: ${m.nome}, com ${f(m.percentual, 0)}% do consumo calculado.`;
+
+    tabela.innerHTML = '';
+    for (const l of r.linhas) {
+      const tr = document.createElement('tr');
+      const nome = td(`${l.qtd > 1 ? `${l.qtd}x ` : ''}${l.nome}`);
+      const small = document.createElement('small');
+      small.textContent = `${f(l.percentual, 0)}% do total`;
+      nome.appendChild(small);
+      tr.append(nome, td(f(l.kwh, 1), 'qtd'), td(brl(l.custo), 'qtd'));
+      tabela.appendChild(tr);
+    }
+
+    dicas.innerHTML = '';
+    for (const l of r.linhas.slice(0, 3)) {
+      const p = document.createElement('p');
+      p.textContent = `${l.nome}: ${l.dica}`;
+      dicas.appendChild(p);
+    }
+
+    potencia.textContent = r.potenciaW > 0
+      ? `Se todos esses aparelhos (sem a geladeira) ligassem juntos, somariam cerca de ${f(r.potenciaW / 1000, 1)} kW. Para um gerador de reserva, some só o que você quer manter ligado na queda de energia.`
+      : '';
+
+    const lista = r.linhas.map((l) => `- ${l.qtd}x ${l.nome}`).join('\n');
+    wa.href = waContato(
+      `Olá! Fiz a calculadora de consumo de energia no blog (cerca de ${f(r.totalKwh, 0)} kWh por mês) e gostaria de ajuda para escolher um gerador de reserva para a minha casa.\nAparelhos que uso:\n${lista}`,
+    );
+  }
+
+  let usoRegistrado = false;
+  form.addEventListener('input', () => {
+    if (!usoRegistrado) {
+      usoRegistrado = true;
+      (window as any).gtag?.('event', 'calculator_use', { calculator: 'energia', page_path: window.location.pathname });
+    }
+    render();
+  });
+  form.addEventListener('change', render);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  render();
+</script>

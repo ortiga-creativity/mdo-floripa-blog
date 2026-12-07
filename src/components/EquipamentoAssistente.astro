@@ -1,0 +1,216 @@
+---
+import { SERVICOS } from '../lib/equipamento';
+import { getPublishedPosts } from '../lib/posts';
+import '../styles/calculator.css';
+
+interface Props {
+  heading?: 'h1' | 'h2';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+
+// Só entram os guias já publicados (o agendamento de artigos esconde os de data futura).
+const publicados = await getPublishedPosts();
+const guias: Record<string, string> = Object.fromEntries(publicados.map((p) => [p.id, p.data.title]));
+---
+
+<div class="calc-layout" id="assistente-equipamento">
+  <div class="calc-card">
+    <Heading>Que equipamento eu preciso?</Heading>
+    <p class="calc-intro">Escolha o serviço que vai fazer. Mostramos os equipamentos indicados, os cuidados e os guias certos, e você fala com a equipe já com tudo explicado.</p>
+
+    <form id="eq-form" novalidate>
+      <p class="step-title"><span class="step-num">1</span> O que você vai fazer?</p>
+      <div class="svc-grid" role="radiogroup" aria-label="Serviço">
+        {SERVICOS.map((s) => (
+          <label class="svc">
+            <input type="radio" name="servico" value={s.id} />
+            <span class="svc-body">
+              <span class="svc-name">{s.nome}</span>
+              <span class="svc-desc">{s.descricao}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <div id="eq-detalhes" hidden>
+        <p class="step-title"><span class="step-num">2</span> Conte um pouco mais</p>
+        {SERVICOS.map((s) => (
+          <fieldset class="eq-campos" data-servico={s.id} hidden>
+            <legend class="sr-only">{s.nome}</legend>
+            <div class="field-grid">
+              {s.campos.filter((c) => c.tipo !== 'check').map((c) => (
+                <label class="field">
+                  <span>{c.label}{c.unidade ? ` (${c.unidade})` : ''}</span>
+                  {c.tipo === 'select' ? (
+                    <select id={`eq-${s.id}-${c.id}`} data-campo={c.id}>
+                      {c.opcoes?.map((o) => <option value={o.valor} selected={o.valor === c.padrao}>{o.label}</option>)}
+                    </select>
+                  ) : (
+                    <input type="number" id={`eq-${s.id}-${c.id}`} data-campo={c.id} inputmode="decimal" min={c.min} max={c.max} step={c.passo} value={String(c.padrao)} />
+                  )}
+                </label>
+              ))}
+            </div>
+            {s.campos.filter((c) => c.tipo === 'check').map((c) => (
+              <label class="check">
+                <input type="checkbox" id={`eq-${s.id}-${c.id}`} data-campo={c.id} checked={c.padrao === true} />
+                <span>{c.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+    </form>
+
+    <div id="eq-vazio" class="eq-vazio">Escolha um serviço acima para ver os equipamentos indicados.</div>
+
+    <div id="eq-resultado" hidden>
+      <h3 class="eq-titulo">Equipamentos indicados</h3>
+      <div id="eq-lista" class="eq-lista"></div>
+
+      <div id="eq-alertas" class="alertas" role="status"></div>
+
+      <div id="eq-guias-box" class="eq-guias-box" hidden>
+        <h3 class="eq-titulo">Guias para ler antes de começar</h3>
+        <ul id="eq-guias" class="eq-guias"></ul>
+      </div>
+
+      <div class="calc-actions">
+        <a id="eq-whatsapp" class="btn-primary btn-wa" href="#" target="_blank" rel="noopener noreferrer" data-gtag-event="whatsapp_click">Falar com a equipe no WhatsApp</a>
+        <a id="eq-calc" class="btn-outline" href="#" hidden>Calculadora</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">Indicação geral baseada nos guias do blog. Cada obra tem suas particularidades: a equipe da MDO Floripa confirma o modelo, a potência e a disponibilidade antes da locação. Itens estruturais, como laje e escoramento, dependem de profissional habilitado.</p>
+  </div>
+</div>
+
+<script define:vars={{ guias }}>
+  window.__GUIAS__ = guias;
+</script>
+
+<script>
+  import { SERVICOS, mensagemWhatsApp, type Valores } from '../lib/equipamento';
+  import { waContato } from '../lib/whatsapp';
+
+  const guiasPublicados = ((window as any).__GUIAS__ ?? {}) as Record<string, string>;
+  const form = document.getElementById('eq-form')!;
+  const detalhes = document.getElementById('eq-detalhes')!;
+  const vazio = document.getElementById('eq-vazio')!;
+  const resultado = document.getElementById('eq-resultado')!;
+  const lista = document.getElementById('eq-lista')!;
+  const alertas = document.getElementById('eq-alertas')!;
+  const guiasBox = document.getElementById('eq-guias-box')!;
+  const guiasUl = document.getElementById('eq-guias')!;
+  const wa = document.getElementById('eq-whatsapp') as HTMLAnchorElement;
+  const calc = document.getElementById('eq-calc') as HTMLAnchorElement;
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function servicoAtual() {
+    const marcado = form.querySelector<HTMLInputElement>('input[name="servico"]:checked');
+    return SERVICOS.find((s) => s.id === marcado?.value);
+  }
+
+  function ler(servicoId: string): Valores {
+    const v: Valores = {};
+    const s = SERVICOS.find((x) => x.id === servicoId)!;
+    for (const c of s.campos) {
+      const input = document.getElementById(`eq-${s.id}-${c.id}`) as HTMLInputElement | HTMLSelectElement;
+      if (c.tipo === 'check') v[c.id] = (input as HTMLInputElement).checked;
+      else if (c.tipo === 'select') v[c.id] = input.value;
+      else {
+        const n = parseFloat(input.value.replace(',', '.'));
+        const min = c.min ?? 0;
+        const max = c.max ?? Infinity;
+        v[c.id] = Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : (c.padrao as number);
+      }
+    }
+    return v;
+  }
+
+  function render() {
+    const s = servicoAtual();
+    if (!s) {
+      detalhes.hidden = true;
+      resultado.hidden = true;
+      vazio.hidden = false;
+      return;
+    }
+    vazio.hidden = true;
+    detalhes.hidden = false;
+    resultado.hidden = false;
+    detalhes.querySelectorAll<HTMLElement>('fieldset').forEach((fs) => (fs.hidden = fs.dataset.servico !== s.id));
+
+    const r = s.avaliar(ler(s.id));
+
+    lista.innerHTML = '';
+    if (r.equipamentos.length === 0) {
+      const card = el('div', 'eq-card');
+      card.appendChild(el('h4', undefined, 'Talvez você não precise de equipamento de aluguel'));
+      card.appendChild(el('p', undefined, 'Com as respostas atuais, rolo, pincel e tinta devem bastar. Marque as opções acima se for lixar, lavar ou trabalhar em altura, ou fale com a equipe.'));
+      lista.appendChild(card);
+    }
+    for (const item of r.equipamentos) {
+      const card = el('div', item.principal ? 'eq-card principal' : 'eq-card');
+      card.appendChild(el('h4', undefined, item.nome));
+      card.appendChild(el('p', undefined, item.motivo));
+      if (item.hub) {
+        const a = el('a', 'eq-hub', 'Ver guia do equipamento →');
+        a.href = `/equipamentos/${item.hub}/`;
+        card.appendChild(a);
+      }
+      lista.appendChild(card);
+    }
+
+    alertas.innerHTML = '';
+    for (const msg of r.alertas) alertas.appendChild(el('p', undefined, msg));
+
+    guiasUl.innerHTML = '';
+    for (const slug of r.guias) {
+      const titulo = guiasPublicados[slug];
+      if (!titulo) continue;
+      const li = el('li');
+      const a = el('a', undefined, titulo);
+      a.href = `/blog/${slug}/`;
+      li.appendChild(a);
+      guiasUl.appendChild(li);
+    }
+    guiasBox.hidden = guiasUl.children.length === 0;
+
+    if (r.calculadora) {
+      calc.hidden = false;
+      calc.href = r.calculadora.href;
+      calc.textContent = `Abrir ${r.calculadora.titulo}`;
+    } else {
+      calc.hidden = true;
+    }
+
+    wa.href = waContato(mensagemWhatsApp(s, r));
+  }
+
+  let usoRegistrado = false;
+  function registrarUso() {
+    if (usoRegistrado) return;
+    usoRegistrado = true;
+    (window as any).gtag?.('event', 'calculator_use', { calculator: 'assistente_equipamento', page_path: window.location.pathname });
+  }
+
+  form.addEventListener('input', () => {
+    registrarUso();
+    render();
+  });
+  form.addEventListener('change', render);
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  // Link direto: /ferramentas/qual-equipamento-preciso/?servico=pintar
+  const pedido = new URLSearchParams(window.location.search).get('servico');
+  const inicial = form.querySelector<HTMLInputElement>(`input[name="servico"][value="${pedido ?? ''}"]`);
+  if (inicial) inicial.checked = true;
+  render();
+</script>

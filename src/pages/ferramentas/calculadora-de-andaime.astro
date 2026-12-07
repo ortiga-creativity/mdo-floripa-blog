@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HelmetIcon from '../../components/HelmetIcon.astro';
+import WhatsAppShare from '../../components/WhatsAppShare.astro';
+import HelpBanner from '../../components/HelpBanner.astro';
 import AndaimeCalculator from '../../components/AndaimeCalculator.astro';
 
 const pageUrl = 'https://locacaoequipamentos.blog.br/ferramentas/calculadora-de-andaime/';
@@ -33,6 +35,7 @@ const appSchema = {
       </div>
       <h1>Calculadora de Torre de Andaime</h1>
       <p>Informe a altura da torre 1,5 x 1,5 m e veja quantas peças você precisa para a montagem.</p>
+      <div class="hero-share"><WhatsAppShare title="Calculadora de Torre de Andaime - MDO Floripa" intro="Olha esta calculadora para quem vai fazer obra:" /></div>
     </div>
   </section>
 
@@ -40,6 +43,7 @@ const appSchema = {
     <div class="container">
       <AndaimeCalculator heading="h2" />
       <p class="read-more">Quer entender os tipos de andaime? <a href="/blog/como-escolher-o-andaime-ideal/">Leia: Como escolher o andaime ideal →</a></p>
+      <div class="help-wrap"><HelpBanner origem="Calculadora de Torre de Andaime" mensagem="Olá! Usei uma calculadora no blog e preciso de ajuda com minha obra." /></div>
     </div>
   </section>
 </Layout>
@@ -59,7 +63,9 @@ const appSchema = {
   .page-hero h1 { font-size: 44px; font-weight: 900; margin-bottom: 12px; color: white; }
   .page-hero p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 640px; }
 
-  .calc-section { padding: 48px 0 0; }
+  .calc-section { padding: 48px 0 64px; }
+  .hero-share { margin-top: 20px; }
+  .help-wrap { max-width: 760px; margin: 32px auto 0; }
   .read-more { text-align: center; margin-top: 24px; font-size: 15px; color: var(--color-text-muted); }
   .read-more a { color: var(--color-accent-dark); font-weight: 600; }
 

@@ -40,6 +40,8 @@ export const GET: APIRoute = async () => {
     '',
     '## Ferramentas',
     '',
+    `- [Que equipamento eu preciso?](${SITE}/ferramentas/qual-equipamento-preciso/): escolha o serviço e veja os equipamentos de locação indicados, cuidados e guias`,
+    `- [Calculadora de consumo de energia](${SITE}/ferramentas/calculadora-de-consumo-de-energia/): kWh e custo mensal de cada aparelho da casa (watts x horas ÷ 1.000)`,
     `- [Calculadora de gerador](${SITE}/ferramentas/calculadora-de-gerador/): potência em kW e kVA considerando o pico de partida dos motores`,
     `- [Calculadora de andaime](${SITE}/ferramentas/calculadora-de-andaime/): quantidade de peças por altura da torre`,
     `- [Calculadora de tinta](${SITE}/ferramentas/calculadora-de-tinta/): litros de tinta por área`,

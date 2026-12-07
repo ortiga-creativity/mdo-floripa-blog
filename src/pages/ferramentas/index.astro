@@ -1,44 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HelmetIcon from '../../components/HelmetIcon.astro';
+import { FERRAMENTAS } from '../../lib/ferramentas';
 
-const tools = [
-  {
-    href: '/ferramentas/calculadora-de-andaime/',
-    title: 'Calculadora de Andaime',
-    text: 'Descubra quantos painéis, diagonais, pisos, guarda-corpo e rodízios você precisa para montar a sua torre.',
-  },
-  {
-    href: '/ferramentas/calculadora-de-tinta/',
-    title: 'Calculadora de Tinta',
-    text: 'Calcule quantos litros de tinta comprar para pintar paredes e teto, com sugestão de latas.',
-  },
-  {
-    href: '/ferramentas/calculadora-de-gerador/',
-    title: 'Calculadora de Gerador',
-    text: 'Descubra a potência de gerador que a sua obra precisa, considerando o pico de partida dos motores.',
-  },
-  {
-    href: '/ferramentas/calculadora-de-concreto/',
-    title: 'Calculadora de Concreto',
-    text: 'Calcule o volume de concreto, os sacos de cimento, as latas de areia e brita e as betonadas.',
-  },
-  {
-    href: '/ferramentas/calculadora-de-tijolos/',
-    title: 'Calculadora de Tijolos',
-    text: 'Veja quantos tijolos ou blocos comprar para a parede, com perda e argamassa de assentamento.',
-  },
-  {
-    href: '/ferramentas/calculadora-de-piso/',
-    title: 'Calculadora de Piso e Porcelanato',
-    text: 'Calcule as caixas de piso, a argamassa colante e o rejunte do seu ambiente.',
-  },
-];
+const tools = FERRAMENTAS;
 ---
 
 <Layout
   title="Ferramentas e Calculadoras para Obra - MDO Floripa"
-  description="Calculadoras gratuitas da MDO Floripa para planejar sua obra: peças de andaime, litros de tinta, potência de gerador, concreto, tijolos, piso e mais."
+  description="Ferramentas gratuitas da MDO Floripa para planejar sua obra: que equipamento usar, consumo de energia, peças de andaime, litros de tinta, potência de gerador, concreto, tijolos e piso."
 >
   <section class="page-hero">
     <div class="container">
@@ -48,7 +18,7 @@ const tools = [
         <span>MDO Floripa</span>
       </div>
       <h1>Ferramentas para sua obra</h1>
-      <p>Calculadoras gratuitas para planejar a locação de equipamentos com mais segurança.</p>
+      <p>Ferramentas gratuitas para planejar a obra e a locação de equipamentos com mais segurança.</p>
     </div>
   </section>
 
@@ -59,7 +29,7 @@ const tools = [
           <a href={t.href} class="tool-card">
             <h2>{t.title}</h2>
             <p>{t.text}</p>
-            <span class="tool-link">Abrir calculadora →</span>
+            <span class="tool-link">{t.cta}</span>
           </a>
         ))}
       </div>

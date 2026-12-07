@@ -1,0 +1,58 @@
+---
+import type { Ferramenta } from '../lib/ferramentas';
+
+interface Props {
+  ferramenta: Ferramenta;
+}
+const { ferramenta } = Astro.props;
+---
+
+<aside class="tool-related" aria-label="Ferramenta relacionada">
+  <span class="tool-badge">Ferramenta relacionada</span>
+  <div class="tool-body">
+    <div class="tool-copy">
+      <h3>{ferramenta.title}</h3>
+      <p>{ferramenta.gancho}</p>
+    </div>
+    <a class="tool-btn" href={ferramenta.href} data-gtag-event="related_tool_click">{ferramenta.cta}</a>
+  </div>
+</aside>
+
+<style>
+  .tool-related {
+    margin: 36px 0 0;
+    padding: 22px 24px;
+    background: #FFF6E5;
+    border: 1px solid #F7D9A3;
+    border-left: 6px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+  }
+  .tool-badge {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+  }
+  .tool-body { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+  .tool-copy { flex: 1; min-width: 220px; }
+  .tool-related h3 { margin: 0 0 4px; font-size: 20px; color: var(--color-primary-dark); }
+  .tool-related p { margin: 0; font-size: 15px; color: var(--color-text-muted); line-height: 1.5; }
+  .tool-btn {
+    display: inline-block;
+    background: var(--color-primary-dark);
+    color: #fff;
+    padding: 13px 22px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 15px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .tool-btn:hover { background: #376EA5; transform: translateY(-2px); }
+
+  @media (max-width: 600px) {
+    .tool-btn { width: 100%; text-align: center; }
+  }
+</style>

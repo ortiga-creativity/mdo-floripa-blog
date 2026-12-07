@@ -1,0 +1,90 @@
+---
+// Banner de contato direto: "Precisa de ajuda com sua obra?" → WhatsApp da MDO com mensagem pronta.
+import { waContato, WA_ICON_PATH } from '../lib/whatsapp';
+import siteSettings from '../content/settings/site.json';
+
+interface Props {
+  /** Nome da página (artigo ou ferramenta) para a equipe saber de onde veio o contato. */
+  origem: string;
+  /** Mensagem completa, se quiser trocar a padrão. */
+  mensagem?: string;
+  /** "full" para o fim da página; "side" para a lateral. */
+  variant?: 'full' | 'side';
+}
+const { origem, mensagem, variant = 'full' } = Astro.props;
+const texto = mensagem ?? `Olá! Estou lendo "${origem}" no blog da MDO Floripa e preciso de ajuda com minha obra.`;
+const href = waContato(texto);
+---
+
+<aside class={`help-banner ${variant}`} aria-label="Falar com a MDO Floripa">
+  <div class="help-text">
+    <h3>Precisa de ajuda com sua obra?</h3>
+    <p>Fale agora com nossos especialistas.</p>
+  </div>
+  <div class="help-actions">
+    <a class="help-btn" href={href} target="_blank" rel="noopener noreferrer" data-gtag-event="whatsapp_click">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON_PATH} /></svg>
+      <span>Falar no WhatsApp</span>
+    </a>
+    {variant === 'full' && (
+      <a class="help-link" href={siteSettings.catalogUrl} target="_blank" rel="noopener noreferrer" data-gtag-event="catalog_click">Ver catálogo</a>
+    )}
+  </div>
+</aside>
+
+<style>
+  .help-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, #376EA5 100%);
+    border-radius: var(--radius-lg);
+    border-left: 6px solid var(--color-accent);
+    padding: 28px 32px;
+    color: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .help-text { flex: 1; min-width: 240px; }
+  .help-banner h3 { margin: 0 0 6px; font-size: 26px; color: #fff; line-height: 1.2; }
+  .help-banner p { margin: 0; font-size: 17px; color: rgba(255, 255, 255, 0.85); }
+  .help-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
+
+  .help-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    padding: 15px 28px;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .help-btn:hover { background: #1fb858; transform: translateY(-2px); }
+  .help-link { color: #fff; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+  .help-link:hover { color: var(--color-accent); }
+
+  /* Versão da lateral: empilhada e fixa ao rolar a página. */
+  .help-banner.side {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    padding: 24px;
+    border-left-width: 0;
+    border-top: 5px solid var(--color-accent);
+    gap: 16px;
+  }
+  .help-banner.side h3 { font-size: 21px; }
+  .help-banner.side p { font-size: 15px; }
+  .help-banner.side .help-btn { width: 100%; justify-content: center; padding: 14px 18px; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .help-banner { padding: 22px 20px; }
+    .help-banner h3 { font-size: 22px; }
+    .help-btn { width: 100%; justify-content: center; }
+  }
+</style>

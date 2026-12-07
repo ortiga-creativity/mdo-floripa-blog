@@ -7,6 +7,10 @@ import { render } from 'astro:content';
 import { getPublishedPosts } from '../../lib/posts';
 import siteSettings from '../../content/settings/site.json';
 import { hubsDoArtigo } from '../../lib/hubs';
+import { ferramentaRelacionada } from '../../lib/ferramentas';
+import WhatsAppShare from '../../components/WhatsAppShare.astro';
+import HelpBanner from '../../components/HelpBanner.astro';
+import FerramentaRelacionada from '../../components/FerramentaRelacionada.astro';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -19,6 +23,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const hubs = hubsDoArtigo(post.id);
+const ferramenta = ferramentaRelacionada(post.id, hubs.flatMap((h) => h.ferramentas.map((f) => f.href)));
 
 const allPosts = await getPublishedPosts();
 const related = allPosts
@@ -99,6 +104,9 @@ const faqSchema = postData.faq && postData.faq.length > 0 ? {
           <span>{formatDate(postData.pubDate)}</span>
           {postData.updatedDate && <><span class="meta-sep">•</span><span>Atualizado em {formatDate(postData.updatedDate)}</span></>}
         </div>
+        <div class="hero-share">
+          <WhatsAppShare title={postData.title} variant="hero" />
+        </div>
       </div>
     </div>
 
@@ -114,6 +122,8 @@ const faqSchema = postData.faq && postData.faq.length > 0 ? {
           {postData.excerpt && <p class="article-lead">{postData.excerpt}</p>}
           <div class="article-body"><Content /></div>
 
+          <FerramentaRelacionada ferramenta={ferramenta} />
+
           {postData.faq && postData.faq.length > 0 && (
             <div class="article-faq">
               <h2>Perguntas frequentes</h2>
@@ -126,14 +136,10 @@ const faqSchema = postData.faq && postData.faq.length > 0 ? {
             </div>
           )}
 
-          <div class="article-inline-cta">
-            <h3>Precisa alugar equipamentos para sua obra?</h3>
-            <p>A MDO Floripa (Mestre da Obra Locações — Florianópolis) tem o equipamento certo para o seu serviço, com entrega rápida e suporte técnico.</p>
-            <div class="inline-cta-actions">
-              <a href="/fale-conosco/" class="btn-primary">Fale Conosco</a>
-              <a href={`https://wa.me/${siteSettings.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="btn-secondary" data-gtag-event="whatsapp_click">Chamar no WhatsApp</a>
-              <a href={siteSettings.catalogUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary" data-gtag-event="catalog_click">Ver Catálogo</a>
-            </div>
+          <WhatsAppShare title={postData.title} variant="bar" />
+
+          <div class="article-help">
+            <HelpBanner origem={postData.title} />
           </div>
         </div>
         <aside class="article-sidebar">
@@ -150,10 +156,8 @@ const faqSchema = postData.faq && postData.faq.length > 0 ? {
               {hubs.map((h) => <a href={`/equipamentos/${h.slug}/`}>{h.h1}</a>)}
             </div>
           )}
-          <div class="sidebar-box cta-box">
-            <h3>Precisa de equipamentos?</h3>
-            <p>A MDO Floripa tem tudo o que sua obra precisa. Alugue com o Mestre da Obra Locações — Florianópolis.</p>
-            <a href="/fale-conosco/" class="btn-primary">Fale Conosco</a>
+          <div class="sidebar-help">
+            <HelpBanner origem={postData.title} variant="side" />
           </div>
         </aside>
       </div>
@@ -420,46 +424,11 @@ const faqSchema = postData.faq && postData.faq.length > 0 ? {
     line-height: 1.7;
   }
 
-  .article-inline-cta {
-    margin-top: 40px;
-    padding: 28px;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(135deg, #1D3557, #376EA5);
-    color: white;
-  }
+  .hero-share { margin-top: 20px; }
 
-  .article-inline-cta h3 {
-    color: white;
-    font-size: 20px;
-    margin-bottom: 8px;
-  }
+  .article-help { margin-top: 24px; }
 
-  .article-inline-cta p {
-    color: rgba(255,255,255,0.8);
-    margin-bottom: 20px;
-  }
-
-  .inline-cta-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .btn-secondary {
-    display: inline-block;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.4);
-    color: white;
-    padding: 12px 24px;
-    border-radius: var(--radius-md);
-    font-weight: 700;
-    font-size: 15px;
-    transition: background 0.3s;
-  }
-
-  .btn-secondary:hover {
-    background: rgba(255,255,255,0.22);
-  }
+  .sidebar-help { position: sticky; top: 96px; }
 
   .article-sidebar {
     display: flex;
@@ -495,38 +464,6 @@ const faqSchema = postData.faq && postData.faq.length > 0 ? {
 
   .sidebar-box a:hover {
     color: var(--color-accent-dark);
-  }
-
-  .cta-box {
-    background: linear-gradient(135deg, #1D3557, #376EA5);
-    border: none;
-    color: white;
-  }
-
-  .cta-box h3 {
-    color: white;
-  }
-
-  .cta-box p {
-    color: rgba(255,255,255,0.75);
-    font-size: 14px;
-    margin-bottom: 20px;
-  }
-
-  .btn-primary {
-    display: inline-block;
-    background: var(--color-accent);
-    color: var(--color-primary-dark);
-    padding: 12px 24px;
-    border-radius: var(--radius-md);
-    font-weight: 700;
-    font-size: 15px;
-    transition: background 0.3s, transform 0.3s;
-  }
-
-  .btn-primary:hover {
-    background: var(--color-accent-light);
-    transform: translateY(-2px);
   }
 
   /* Related */
