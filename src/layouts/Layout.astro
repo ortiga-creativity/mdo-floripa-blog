@@ -63,7 +63,7 @@ const businessSchema = {
 		<meta name="twitter:card" content="summary_large_image" />
 		<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
 		<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-		<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4861076233355036" crossorigin="anonymous"></script>
+		<meta name="google-adsense-account" content="ca-pub-4861076233355036" />
 		{preloadImages.map((img) => <link rel="preload" as="image" href={img.href} media={img.media} fetchpriority="high" />)}
 		<script is:inline>
 			// Google Analytics carrega só na primeira interação (ou após 6 s), para não
