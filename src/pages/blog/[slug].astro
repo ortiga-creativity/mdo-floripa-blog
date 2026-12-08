@@ -10,6 +10,7 @@ import { hubsDoArtigo } from '../../lib/hubs';
 import { ferramentaRelacionada } from '../../lib/ferramentas';
 import WhatsAppShare from '../../components/WhatsAppShare.astro';
 import HelpBanner from '../../components/HelpBanner.astro';
+import AssessoriaBanner from '../../components/AssessoriaBanner.astro';
 import FerramentaRelacionada from '../../components/FerramentaRelacionada.astro';
 
 export async function getStaticPaths() {
@@ -137,6 +138,10 @@ const faqSchema = postData.faq && postData.faq.length > 0 ? {
           )}
 
           <WhatsAppShare title={postData.title} variant="bar" />
+
+          <div class="article-help">
+            <AssessoriaBanner variant="inline" origem={postData.title} />
+          </div>
 
           <div class="article-help">
             <HelpBanner origem={postData.title} />

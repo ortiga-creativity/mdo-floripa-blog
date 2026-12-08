@@ -105,7 +105,9 @@ const businessSchema = {
 					<a href="/blog/categoria/Pintura/">Pintura</a>
 					<a href="/blog/categoria/Manutencao%20de%20Equipamentos/">Manutenção</a>
 					<a href="/blog/categoria/Limpeza/">Limpeza</a>
+					<a href="/assessoria/" class="nav-novo">Assessoria<span class="nav-tag">Novo</span></a>
 					<a href="/ferramentas/">Ferramentas</a>
+					<a href="/loja/">Loja</a>
 					<a href={siteSettings.catalogUrl} target="_blank" rel="noopener noreferrer" data-gtag-event="catalog_click">Catálogo</a>
 					<a href="/fale-conosco/" class="nav-cta">Fale Conosco</a>
 				</nav>
@@ -145,7 +147,9 @@ const businessSchema = {
 					<h4>Navegação</h4>
 					<a href="/">Início</a>
 					<a href="/blog/">Todos os artigos</a>
+					<a href="/assessoria/">Assessoria de Obras</a>
 					<a href="/ferramentas/">Ferramentas</a>
+					<a href="/loja/">Loja da Obra</a>
 					<a href="/equipamentos/">Equipamentos</a>
 					<a href={siteSettings.catalogUrl} target="_blank" rel="noopener noreferrer" data-gtag-event="catalog_click">Catálogo</a>
 					<a href="/fale-conosco/">Fale Conosco</a>
@@ -212,6 +216,20 @@ const businessSchema = {
 		font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
 		background: #F4F7FA;
 		color: #1D2733;
+	}
+
+	.nav-tag {
+		display: inline-block;
+		margin-left: 6px;
+		padding: 1px 7px;
+		border-radius: 50px;
+		background: var(--color-accent);
+		color: var(--color-primary-dark);
+		font-size: 10px;
+		font-weight: 900;
+		letter-spacing: .06em;
+		text-transform: uppercase;
+		vertical-align: middle;
 	}
 
 	.whatsapp-float {

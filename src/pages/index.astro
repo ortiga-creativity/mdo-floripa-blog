@@ -11,6 +11,7 @@ import ConcretoCalculator from '../components/ConcretoCalculator.astro';
 import TijolosCalculator from '../components/TijolosCalculator.astro';
 import PisoCalculator from '../components/PisoCalculator.astro';
 import CalcBanner from '../components/CalcBanner.astro';
+import AssessoriaBanner from '../components/AssessoriaBanner.astro';
 import EquipamentoAssistente from '../components/EquipamentoAssistente.astro';
 import EnergiaCalculator from '../components/EnergiaCalculator.astro';
 import { getPublishedPosts } from '../lib/posts';
@@ -50,6 +51,10 @@ const sectionOrder = (siteSettings.homeSectionOrder || [{ section: 'featured' },
         <a href="/fale-conosco/" class="btn-secondary">Fale Conosco</a>
       </div>
     </div>
+  </section>
+
+  <section class="ass-home" id="assessoria">
+    <div class="container"><AssessoriaBanner variant="hero" /></div>
   </section>
 
   <section class="calc-home" id="calculadoras">
@@ -128,6 +133,7 @@ const sectionOrder = (siteSettings.homeSectionOrder || [{ section: 'featured' },
 </script>
 
 <style>
+  .ass-home { position: relative; z-index: 2; margin-top: -64px; padding-bottom: 8px; }
   .calc-home { padding: 24px 0 0; }
   .calc-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; }
   .calc-col { min-width: 0; }

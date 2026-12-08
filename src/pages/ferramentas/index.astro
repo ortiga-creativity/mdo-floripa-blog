@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HelmetIcon from '../../components/HelmetIcon.astro';
+import AssessoriaBanner from '../../components/AssessoriaBanner.astro';
 import { FERRAMENTAS } from '../../lib/ferramentas';
 
 const tools = FERRAMENTAS;
@@ -24,6 +25,7 @@ const tools = FERRAMENTAS;
 
   <section class="tools-section">
     <div class="container">
+      <div class="ass-wrap"><AssessoriaBanner variant="inline" origem="Ferramentas" /></div>
       <div class="tools-grid">
         {tools.map((t) => (
           <a href={t.href} class="tool-card">
@@ -48,6 +50,7 @@ const tools = FERRAMENTAS;
   .page-hero p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 600px; }
 
   .tools-section { padding: 48px 0 0; }
+  .ass-wrap { margin-bottom: 32px; }
   .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
   .tool-card {
     background: white;

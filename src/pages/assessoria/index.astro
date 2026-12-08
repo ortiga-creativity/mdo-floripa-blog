@@ -1,0 +1,384 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HelmetIcon from '../../components/HelmetIcon.astro';
+import { waContato, WA_ICON_PATH } from '../../lib/whatsapp';
+import { ETAPAS, PUBLICOS, ESPECIALIDADES, PACOTES, FAQ_ASSESSORIA } from '../../lib/assessoria';
+import siteSettings from '../../content/settings/site.json';
+
+const SITE = 'https://locacaoequipamentos.blog.br';
+const waHero = waContato('Olá! Vi a Assessoria de Obras no blog da MDO Floripa e quero conversar com um especialista.');
+
+const ICONES: Record<string, string> = {
+  predio: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+  casa: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  obra: '<path d="M2 20h20"/><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-5h6v5"/>',
+  loja: '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
+  pincel: '<path d="M19 11H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2z"/><path d="M7 11V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M12 17v4"/>',
+  vassoura: '<path d="M14 3l-4 9"/><path d="M6 12h12l2 9H4z"/><path d="M9 12l-1 9M13 12l.5 9"/>',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Assessoria de Obras e Reformas',
+  serviceType: 'Assessoria técnica para obras, reformas e limpeza pós-obra',
+  description:
+    'Acompanhamento completo de obras e reformas: diagnóstico, escopo, orçamentos comparados, quantidades de materiais e equipamentos, orientação sobre ART/RRT e acompanhamento até a limpeza final.',
+  url: `${SITE}/assessoria/`,
+  provider: { '@id': `${SITE}/#business` },
+  areaServed: { '@type': 'City', name: 'Florianópolis' },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ASSESSORIA.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title="Assessoria de Obras e Reformas em Florianópolis - MDO Floripa"
+  description="Assessoria completa para reforma ou construção: diagnóstico, orçamentos comparados, quantidades de materiais e equipamentos, orientação sobre ART/RRT e acompanhamento até a limpeza pós-obra."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <section class="ass-hero">
+    <div class="ass-hero-grid" aria-hidden="true"></div>
+    <div class="container">
+      <span class="breadcrumb"><a href="/">Início</a> / Assessoria de Obras</span>
+      <div class="hero-badge-row">
+        <HelmetIcon size={24} color="#F5A623" />
+        <span>Novo serviço MDO Floripa</span>
+      </div>
+      <h1>Assessoria de obras: um especialista guiando cada passo da sua reforma ou construção</h1>
+      <p>
+        Do primeiro diagnóstico à limpeza final: escopo, orçamentos comparados, quantidades de material, equipamentos,
+        documentos como a ART e acompanhamento. Você decide com segurança e evita retrabalho.
+      </p>
+      <div class="hero-actions">
+        <a href="#orcamento" class="btn-primary">Quero minha assessoria</a>
+        <a href={waHero} class="btn-wa" target="_blank" rel="noopener noreferrer" data-gtag-event="whatsapp_click">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON_PATH} /></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <ul class="hero-proof">
+        <li><strong>12 especialidades</strong> da construção</li>
+        <li><strong>Do apartamento à casa nova</strong>, qualquer porte de obra</li>
+        <li><strong>Equipamentos</strong> para locação na própria MDO</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <h2 class="sec-title">Para quem é</h2>
+      <p class="sec-sub">Se você vai mexer em um imóvel, a assessoria evita os erros que mais custam caro: orçamento incompleto, material de menos (ou de mais), ordem errada dos serviços e falta de documento.</p>
+      <div class="grid3">
+        {PUBLICOS.map((p) => (
+          <a class="card pub" href={`#orcamento`} data-tipo={p.tipo}>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONES[p.icone]} />
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="container">
+      <h2 class="sec-title">Como funciona: 8 etapas, nada fica de fora</h2>
+      <p class="sec-sub">Você pode contratar o caminho inteiro ou só as etapas de que precisa.</p>
+      <ol class="steps">
+        {ETAPAS.map((e) => (
+          <li class="step">
+            <span class="step-n">{e.n}</span>
+            <div>
+              <h3>{e.titulo}</h3>
+              <p>{e.texto}</p>
+              <p class="step-out"><strong>Você recebe:</strong> {e.entrega}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <h2 class="sec-title">ART, RRT e documentos: você não fica perdido</h2>
+      <div class="art-box">
+        <div>
+          <h3>O que costuma ser exigido</h3>
+          <ul class="check">
+            <li><strong>ART</strong> (engenheiro, registrada no CREA) ou <strong>RRT</strong> (arquiteto, registrada no CAU) para o responsável técnico do serviço.</li>
+            <li><strong>Plano de reforma</strong> e comunicação ao condomínio, conforme a norma <strong>ABNT NBR 16280</strong> (reformas em edificações).</li>
+            <li><strong>Alvará</strong> e licenças da prefeitura em obras novas, ampliações e algumas reformas.</li>
+            <li><strong>Segurança do trabalho</strong>: EPIs e proteção coletiva em serviços como andaime e trabalho em altura.</li>
+          </ul>
+        </div>
+        <div class="art-note">
+          <strong>Importante:</strong> cada caso tem exigências próprias (tipo de serviço, município, regras do condomínio).
+          Na assessoria, verificamos o que se aplica à sua obra e quem deve ser o responsável técnico.
+          A taxa da ART/RRT é recolhida ao CREA/CAU.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="container">
+      <h2 class="sec-title">Especialistas em quase todas as áreas da obra</h2>
+      <ul class="tags">
+        {ESPECIALIDADES.map((e) => <li>{e}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <h2 class="sec-title">Escolha o nível de acompanhamento</h2>
+      <p class="sec-sub">O valor depende do porte da obra. Você recebe o orçamento da assessoria antes de contratar.</p>
+      <div class="grid3 pacotes">
+        {PACOTES.map((p) => (
+          <article class={`card pacote${p.destaque ? ' destaque' : ''}`}>
+            {p.destaque && <span class="mais">Mais escolhido</span>}
+            <h3>{p.nome}</h3>
+            <p class="pac-chamada">{p.chamada}</p>
+            <ul class="check">
+              {p.itens.map((i) => <li>{i}</li>)}
+            </ul>
+            <a class="btn-pac" href="#orcamento" data-pacote={p.nome}>Pedir orçamento deste pacote</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="orcamento">
+    <div class="container narrow">
+      <h2 class="sec-title">Conte sobre a sua obra</h2>
+      <p class="sec-sub">Preencha em 1 minuto. Ao enviar, abrimos o WhatsApp com a mensagem pronta para a equipe da MDO. Nada é enviado antes de você tocar em “Enviar”.</p>
+      <form id="form-assessoria" class="form" novalidate>
+        <div class="row">
+          <label>Tipo de obra
+            <select name="tipo" required>
+              <option value="">Selecione</option>
+              {PUBLICOS.map((p) => <option>{p.tipo}</option>)}
+              <option>Outro</option>
+            </select>
+          </label>
+          <label>Em que fase está?
+            <select name="fase">
+              <option>Ainda estou pensando</option>
+              <option>Já tenho projeto</option>
+              <option>Tenho orçamentos e quero comparar</option>
+              <option>Obra em andamento</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Tamanho aproximado (m²)
+            <input type="number" name="area" min="1" inputmode="numeric" placeholder="Ex.: 70" />
+          </label>
+          <label>Cidade/bairro
+            <input type="text" name="cidade" placeholder="Ex.: Córrego Grande, Florianópolis" />
+          </label>
+        </div>
+        <fieldset>
+          <legend>Do que você precisa?</legend>
+          <div class="checks">
+            {['Diagnóstico e escopo', 'Orçamentos comparados', 'Quantidades de materiais', 'Equipamentos para locação', 'ART/RRT e documentos', 'Acompanhamento da obra', 'Limpeza pós-obra'].map((n) => (
+              <label class="chk"><input type="checkbox" name="precisa" value={n} /> {n}</label>
+            ))}
+          </div>
+        </fieldset>
+        <label>Pacote de interesse
+          <select name="pacote">
+            <option value="">Ainda não sei</option>
+            {PACOTES.map((p) => <option>{p.nome}</option>)}
+          </select>
+        </label>
+        <label>Quer contar mais alguma coisa?
+          <textarea name="obs" rows="3" placeholder="Prazo desejado, dúvidas, particularidades do imóvel..."></textarea>
+        </label>
+        <p class="form-err" id="form-err" role="alert" hidden>Escolha o tipo de obra para continuar.</p>
+        <button type="submit" class="btn-send">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON_PATH} /></svg>
+          Enviar pelo WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container narrow">
+      <h2 class="sec-title">Perguntas frequentes</h2>
+      {FAQ_ASSESSORIA.map((f) => (
+        <details class="faq">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="loja-teaser">
+        <div>
+          <h2>Já sabe o que vai usar?</h2>
+          <p>Veja a seleção de tintas, brocas, EPIs e acessórios que indicamos para a obra.</p>
+        </div>
+        <a class="btn-primary" href="/loja/">Ver a loja</a>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ numero: siteSettings.whatsappNumber }}>
+    const form = document.getElementById('form-assessoria');
+    const err = document.getElementById('form-err');
+
+    // Clicar em um público ou pacote já preenche o formulário.
+    document.querySelectorAll('[data-tipo]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const sel = form.elements.tipo;
+        sel.value = el.getAttribute('data-tipo');
+      });
+    });
+    document.querySelectorAll('[data-pacote]').forEach((el) => {
+      el.addEventListener('click', () => {
+        form.elements.pacote.value = el.getAttribute('data-pacote');
+      });
+    });
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const d = new FormData(form);
+      if (!d.get('tipo')) { err.hidden = false; form.elements.tipo.focus(); return; }
+      err.hidden = true;
+      const precisa = d.getAll('precisa');
+      const linhas = [
+        'Olá! Quero contratar a Assessoria de Obras da MDO Floripa.',
+        '',
+        `Tipo de obra: ${d.get('tipo')}`,
+        `Fase: ${d.get('fase')}`,
+        d.get('area') ? `Tamanho: ${d.get('area')} m²` : '',
+        d.get('cidade') ? `Local: ${d.get('cidade')}` : '',
+        precisa.length ? `Preciso de: ${precisa.join(', ')}` : '',
+        d.get('pacote') ? `Pacote de interesse: ${d.get('pacote')}` : '',
+        d.get('obs') ? `Observações: ${d.get('obs')}` : '',
+      ].filter((l, i) => l !== '' || i === 1);
+      if (typeof window.gtag === 'function') window.gtag('event', 'assessoria_form', { page_path: location.pathname });
+      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(linhas.join('\n'))}`, '_blank', 'noopener');
+    });
+  </script>
+</Layout>
+
+<style>
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .container.narrow { max-width: 820px; }
+
+  .ass-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #12233d 0%, var(--color-primary-dark) 50%, #2C5B8A 100%); color: #fff; padding: 140px 24px 72px; }
+  .ass-hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 36px 36px; mask-image: linear-gradient(90deg, transparent, #000 70%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); }
+  .ass-hero .container { position: relative; }
+  .breadcrumb { font-size: 14px; color: rgba(255,255,255,.5); margin-bottom: 16px; display: block; }
+  .breadcrumb a { color: rgba(255,255,255,.7); }
+  .breadcrumb a:hover { color: var(--color-accent); }
+  .hero-badge-row { display: inline-flex; align-items: center; gap: 10px; color: var(--color-accent); font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+  .ass-hero h1 { font-size: 46px; font-weight: 900; max-width: 860px; color: #fff; line-height: 1.1; margin-bottom: 18px; }
+  .ass-hero p { font-size: 19px; color: rgba(255,255,255,.82); max-width: 680px; margin: 0 0 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+  .btn-primary { display: inline-block; background: var(--color-accent); color: var(--color-primary-dark); padding: 15px 30px; border-radius: var(--radius-md); font-weight: 800; font-size: 17px; transition: transform .2s, background .2s; }
+  .btn-primary:hover { background: var(--color-accent-light); transform: translateY(-2px); }
+  .btn-wa { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #fff; padding: 15px 28px; border-radius: var(--radius-md); font-weight: 800; font-size: 17px; transition: background .2s, transform .2s; }
+  .btn-wa:hover { background: #1fb858; transform: translateY(-2px); }
+  .hero-proof { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 0; margin: 0; }
+  .hero-proof li { font-size: 15px; color: rgba(255,255,255,.75); }
+  .hero-proof strong { color: var(--color-accent); }
+
+  .sec { padding: 64px 0; }
+  .sec.alt { background: #fff; border-block: 1px solid var(--color-border); }
+  .sec-title { font-size: 32px; color: var(--color-primary-dark); margin-bottom: 10px; }
+  .sec-sub { color: var(--color-text-muted); font-size: 17px; max-width: 760px; margin: 0 0 32px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; }
+  .pub { display: block; color: var(--color-primary-dark); transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .pub:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--color-accent); }
+  .pub svg { color: var(--color-accent-dark); margin-bottom: 12px; }
+  .pub h3 { font-size: 20px; margin-bottom: 8px; }
+  .pub p { color: var(--color-text-muted); margin: 0; font-size: 15px; }
+
+  .steps { list-style: none; counter-reset: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 20px; }
+  .step { display: flex; gap: 18px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 24px; }
+  .step-n { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary-dark); color: var(--color-accent); font-weight: 900; font-size: 20px; display: grid; place-items: center; }
+  .step h3 { font-size: 19px; color: var(--color-primary-dark); margin-bottom: 6px; }
+  .step p { margin: 0 0 8px; font-size: 15px; color: var(--color-text); }
+  .step-out { color: var(--color-primary-dark); font-size: 14px; background: rgba(245,166,35,.16); padding: 8px 12px; border-radius: var(--radius-sm); }
+
+  .art-box { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+  .art-box h3 { font-size: 22px; color: var(--color-primary-dark); }
+  .art-note { background: #FFF8E8; border: 1px solid rgba(245,166,35,.5); border-radius: var(--radius-lg); padding: 24px; font-size: 15px; }
+
+  .check { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .check li { position: relative; padding-left: 28px; font-size: 15px; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-success) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12 10 17 19 7'/%3E%3C/svg%3E") center/12px no-repeat; }
+
+  .tags { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags li { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 50px; padding: 9px 18px; font-weight: 700; font-size: 15px; color: var(--color-primary-dark); }
+
+  .pacotes { align-items: stretch; }
+  .pacote { position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .pacote.destaque { border: 2px solid var(--color-accent); box-shadow: var(--shadow-lg); }
+  .mais { position: absolute; top: -13px; left: 24px; background: var(--color-accent); color: var(--color-primary-dark); font-weight: 900; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 14px; border-radius: 50px; }
+  .pacote h3 { font-size: 24px; color: var(--color-primary-dark); margin: 0; }
+  .pac-chamada { color: var(--color-text-muted); margin: 0; font-size: 15px; }
+  .pacote .check { flex: 1; }
+  .btn-pac { display: block; text-align: center; background: var(--color-primary-dark); color: #fff; padding: 13px 18px; border-radius: var(--radius-md); font-weight: 800; transition: background .2s; }
+  .btn-pac:hover { background: var(--color-primary); }
+  .destaque .btn-pac { background: var(--color-accent); color: var(--color-primary-dark); }
+  .destaque .btn-pac:hover { background: var(--color-accent-light); }
+
+  .form { display: grid; gap: 18px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; }
+  .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; color: var(--color-primary-dark); }
+  .form input[type='text'], .form input[type='number'], .form select, .form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #cfd6de; border-radius: var(--radius-md); background: #fff; color: var(--color-text); width: 100%; }
+  .form input:focus, .form select:focus, .form textarea:focus { outline: 3px solid rgba(245,166,35,.45); border-color: var(--color-accent); }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 700; font-size: 14px; color: var(--color-primary-dark); margin-bottom: 8px; padding: 0; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; }
+  .form .chk { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #cfd6de; border-radius: 50px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .form-err { color: var(--color-error); font-weight: 700; margin: 0; }
+  .btn-send { display: inline-flex; justify-content: center; align-items: center; gap: 10px; background: #25D366; color: #fff; border: 0; padding: 16px 28px; border-radius: var(--radius-md); font: inherit; font-weight: 800; font-size: 18px; cursor: pointer; transition: background .2s; }
+  .btn-send:hover { background: #1fb858; }
+
+  .faq { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 0 20px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; font-weight: 700; padding: 16px 0; color: var(--color-primary-dark); }
+  .faq p { margin: 0 0 16px; color: var(--color-text); }
+
+  .loja-teaser { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #fff; border: 1px solid var(--color-border); border-left: 6px solid var(--color-accent); border-radius: var(--radius-lg); padding: 28px 32px; }
+  .loja-teaser h2 { font-size: 24px; color: var(--color-primary-dark); margin-bottom: 4px; }
+  .loja-teaser p { margin: 0; color: var(--color-text-muted); }
+
+  @media (max-width: 968px) {
+    .ass-hero h1 { font-size: 34px; }
+    .art-box { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .ass-hero { padding: 120px 16px 48px; }
+    .ass-hero h1 { font-size: 27px; }
+    .ass-hero p { font-size: 17px; }
+    .sec { padding: 44px 0; }
+    .sec-title { font-size: 25px; }
+    .form .row { grid-template-columns: 1fr; }
+    .step { flex-direction: column; gap: 10px; }
+    .btn-primary, .btn-wa { width: 100%; justify-content: center; text-align: center; }
+  }
+</style>
