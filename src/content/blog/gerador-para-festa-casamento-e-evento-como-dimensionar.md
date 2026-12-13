@@ -1,25 +1,42 @@
 ---
 title: "Gerador para festa, casamento e evento: como dimensionar a potência (kVA)"
-excerpt: "Veja como calcular o gerador para festa, casamento, réveillon e evento ao ar livre: soma de cargas, fator de demanda, pico de partida, folga e cuidados de segurança."
-category: "Manutencao de Equipamentos"
-image: "https://images.unsplash.com/photo-1658260867231-535a1f7c98b9?auto=format&fit=crop&w=1200&q=80"
-author: "Equipe MDO Floripa"
+excerpt: "Veja como calcular o gerador para festa, casamento, réveillon e evento
+  ao ar livre: soma de cargas, fator de demanda, pico de partida, folga e
+  cuidados de segurança."
+category: Manutencao de Equipamentos
+image: https://pixabay.com/images/download/is463940-generator-5476642_1920.jpg
+author: Equipe MDO Floripa
 published: true
 featured: false
-pubDate: "2026-11-25"
+pubDate: 2026-11-25
 faq:
-  - q: "Como calcular o gerador para uma festa?"
-    a: "Liste todos os equipamentos com sua potência em watts (som, iluminação, geladeiras, cozinha, bombas), some o que funciona ao mesmo tempo, divida por 0,8 para converter em kVA e acrescente de 20% a 30% de folga para a partida de motores e imprevistos."
-  - q: "Quantos kVA preciso para um casamento?"
-    a: "Não existe número único: depende de som, iluminação, climatização, cozinha, bar e do tamanho da estrutura. Casamentos pequenos com som e iluminação LED podem exigir poucos kVA, enquanto eventos com tendas, ar-condicionado e cozinha elétrica exigem geradores bem maiores. Peça o levantamento de carga a cada fornecedor."
-  - q: "O que mais pesa na conta do gerador de evento?"
-    a: "Ar-condicionado, cozinha elétrica, chuveiros ou equipamentos de aquecimento, bombas e motores. Som e iluminação LED costumam pesar menos. A partida de motores exige uma capacidade extra por alguns segundos."
-  - q: "Preciso de gerador monofásico ou trifásico?"
-    a: "Depende dos equipamentos e da instalação. Muitos sistemas profissionais de som, iluminação e climatização usam trifásico. Informe a lista de equipamentos à locadora e ao técnico responsável pela ligação."
-  - q: "Quanto combustível o gerador consome em um evento?"
-    a: "Depende da carga e do modelo. Calcule a autonomia dividindo o tanque pelo consumo por hora, e planeje o abastecimento para não precisar reabastecer com o gerador funcionando. Veja o artigo sobre consumo de combustível."
-  - q: "O gerador de evento faz muito barulho?"
-    a: "Geradores abertos fazem ruído considerável. Posicione-os longe dos convidados e do palco, em local ventilado, ou considere modelos silenciados. Respeite os horários de ruído do local."
+  - q: Como calcular o gerador para uma festa?
+    a: Liste todos os equipamentos com sua potência em watts (som, iluminação,
+      geladeiras, cozinha, bombas), some o que funciona ao mesmo tempo, divida
+      por 0,8 para converter em kVA e acrescente de 20% a 30% de folga para a
+      partida de motores e imprevistos.
+  - q: Quantos kVA preciso para um casamento?
+    a: "Não existe número único: depende de som, iluminação, climatização, cozinha,
+      bar e do tamanho da estrutura. Casamentos pequenos com som e iluminação
+      LED podem exigir poucos kVA, enquanto eventos com tendas, ar-condicionado
+      e cozinha elétrica exigem geradores bem maiores. Peça o levantamento de
+      carga a cada fornecedor."
+  - q: O que mais pesa na conta do gerador de evento?
+    a: Ar-condicionado, cozinha elétrica, chuveiros ou equipamentos de aquecimento,
+      bombas e motores. Som e iluminação LED costumam pesar menos. A partida de
+      motores exige uma capacidade extra por alguns segundos.
+  - q: Preciso de gerador monofásico ou trifásico?
+    a: Depende dos equipamentos e da instalação. Muitos sistemas profissionais de
+      som, iluminação e climatização usam trifásico. Informe a lista de
+      equipamentos à locadora e ao técnico responsável pela ligação.
+  - q: Quanto combustível o gerador consome em um evento?
+    a: Depende da carga e do modelo. Calcule a autonomia dividindo o tanque pelo
+      consumo por hora, e planeje o abastecimento para não precisar reabastecer
+      com o gerador funcionando. Veja o artigo sobre consumo de combustível.
+  - q: O gerador de evento faz muito barulho?
+    a: Geradores abertos fazem ruído considerável. Posicione-os longe dos convidados
+      e do palco, em local ventilado, ou considere modelos silenciados. Respeite
+      os horários de ruído do local.
 ---
 <div class="quick-answer"><p><strong>Resposta rápida:</strong> para dimensionar o gerador de uma festa ou evento, <strong>some a potência (W) de tudo que funciona ao mesmo tempo, divida por 0,8 para obter kVA e acrescente de 20% a 30% de folga</strong>. Confira o pico de partida de motores e compressores e peça a ficha de carga ao fornecedor de som, iluminação e buffet. Use o gerador sempre ao ar livre e com ligação feita por profissional.</p></div>
 <p>O verão chega com casamentos, formaturas, shows, confraternizações e réveillon, e muita festa acontece em local sem energia suficiente: chácara, praia, quintal, salão alugado ou espaço aberto. O erro mais comum é <strong>escolher o gerador no chute</strong>: pequeno demais, a festa apaga; grande demais, o custo e o consumo sobem à toa. O cálculo é simples quando se faz em etapas.</p>
