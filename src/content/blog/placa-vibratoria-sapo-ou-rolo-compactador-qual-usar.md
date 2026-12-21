@@ -4,7 +4,7 @@ excerpt: Os três compactam solo, mas não servem para a mesma coisa. Veja a
   diferença entre placa vibratória, compactador de percussão (sapo) e rolo, e
   qual escolher para calçada, vala, pátio ou terreno grande.
 category: Construcao
-image: https://images.pexels.com/photos/17315723/pexels-photo-17315723.jpeg
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Seabees_practice_repairing_an_airfield._%288232066037%29.jpg/1280px-Seabees_practice_repairing_an_airfield._%288232066037%29.jpg"
 author: Equipe MDO Floripa
 published: true
 featured: false

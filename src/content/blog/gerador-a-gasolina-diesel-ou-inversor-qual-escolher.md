@@ -2,7 +2,7 @@
 title: "Gerador a gasolina, diesel ou inversor: qual escolher para obra e para casa?"
 excerpt: "Compare gerador a gasolina, a diesel e inversor: potência, ruído, consumo, autonomia e o que cada um faz melhor em obra, evento ou queda de energia."
 category: "Manutencao de Equipamentos"
-image: "https://images.unsplash.com/photo-1658260867231-535a1f7c98b9?auto=format&fit=crop&w=1200&q=80"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Mikano_Power_Generating_Set.jpg/1280px-Mikano_Power_Generating_Set.jpg"
 author: "Equipe MDO Floripa"
 published: true
 featured: false

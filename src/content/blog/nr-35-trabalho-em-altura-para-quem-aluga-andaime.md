@@ -4,7 +4,7 @@ excerpt: Alugou andaime? Entenda o que é trabalho em altura pela NR-35, quem
   precisa de treinamento, o que é análise de risco e o que conferir antes de
   qualquer pessoa subir.
 category: Construcao
-image: https://images.unsplash.com/photo-1594988930347-30d449190da0?q=80&w=1712&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/M60_disc_type_scaffolding_%281%29.jpg/1280px-M60_disc_type_scaffolding_%281%29.jpg"
 author: Equipe MDO Floripa
 published: true
 featured: false

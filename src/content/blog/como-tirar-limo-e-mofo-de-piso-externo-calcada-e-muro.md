@@ -2,7 +2,7 @@
 title: "Como tirar limo, mofo e musgo de piso externo, calçada e muro (sem estragar)"
 excerpt: "Passo a passo para remover limo e mofo de calçada, garagem, deck e muro com lavadora de alta pressão: pressão certa, produtos e como evitar que volte em Florianópolis."
 category: "Limpeza"
-image: "https://images.pexels.com/photos/14965464/pexels-photo-14965464.jpeg"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Moss_20211012_112523.jpg/1280px-Moss_20211012_112523.jpg"
 author: "Equipe MDO Floripa"
 published: true
 featured: false

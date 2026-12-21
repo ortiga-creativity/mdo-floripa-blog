@@ -3,7 +3,7 @@ title: "Equipamento alugado: como receber, usar e devolver sem dor de cabeça"
 excerpt: Do momento da entrega até a devolução, veja o que conferir, como usar
   e guardar o equipamento alugado e o que fazer se ele apresentar defeito na obra.
 category: Construcao
-image: https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Tools_66.jpg/1280px-Tools_66.jpg"
 author: Equipe MDO Floripa
 published: true
 featured: false

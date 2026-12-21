@@ -2,7 +2,7 @@
 title: "Quanta água gasta uma lavadora de alta pressão? Consumo por hora e como economizar"
 excerpt: "Veja como calcular o consumo de água da lavadora de alta pressão a partir da vazão em litros por hora, compare com a mangueira comum e saiba como economizar na lavagem de piso e fachada."
 category: "Limpeza"
-image: "https://images.unsplash.com/photo-1707897283710-4beef9a1b066?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Pressure_washing_strainer_screen_%2849525063868%29.jpg/1280px-Pressure_washing_strainer_screen_%2849525063868%29.jpg"
 author: "Equipe MDO Floripa"
 published: true
 featured: false

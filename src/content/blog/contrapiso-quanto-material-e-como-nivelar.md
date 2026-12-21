@@ -2,7 +2,7 @@
 title: "Contrapiso: quanto material comprar, qual espessura e como nivelar"
 excerpt: "Veja como calcular o volume de argamassa do contrapiso, qual traço e espessura são usuais, como fazer o nivelamento e quanto tempo esperar antes de assentar o piso."
 category: "Construcao"
-image: "https://images.unsplash.com/photo-1738817628118-ad34f40733ee?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Finishing_the_Second_Section_of_Floor_%285038667597%29.jpg/1280px-Finishing_the_Second_Section_of_Floor_%285038667597%29.jpg"
 author: "Equipe MDO Floripa"
 published: true
 featured: false

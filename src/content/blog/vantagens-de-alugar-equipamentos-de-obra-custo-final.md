@@ -4,7 +4,7 @@ excerpt: Alugar equipamento não é só evitar a compra. Veja como a locação a
   prazo, retrabalho, mão de obra, segurança e caixa, e por que o custo final da
   obra costuma ser menor do que parece.
 category: Construcao
-image: https://images.unsplash.com/photo-1606676539940-12768ce0e762?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Argos_Cement_Mixer.JPG/1280px-Argos_Cement_Mixer.JPG"
 author: Equipe MDO Floripa
 published: true
 featured: true

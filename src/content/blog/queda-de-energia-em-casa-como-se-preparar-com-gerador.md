@@ -2,7 +2,7 @@
 title: "Queda de energia em casa: como se preparar com gerador antes do temporal"
 excerpt: "Guia para quem mora em região de temporais: quanto de potência você precisa, o que priorizar, como ligar com segurança e o que evitar para não queimar aparelhos."
 category: "Manutencao de Equipamentos"
-image: "https://images.unsplash.com/photo-1658260867231-535a1f7c98b9?auto=format&fit=crop&w=1200&q=80"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Candle-Vela.jpg/1280px-Candle-Vela.jpg"
 author: "Equipe MDO Floripa"
 published: true
 featured: false

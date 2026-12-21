@@ -2,7 +2,7 @@
 title: "Como quebrar piso e contrapiso sem rachar a laje: equipamento e passo a passo"
 excerpt: "Veja como remover piso cerâmico e contrapiso com martelete e rompedor sem danificar a laje, que equipamento usar, cuidados com tubulação e como reduzir poeira e barulho."
 category: "Construcao"
-image: "https://images.unsplash.com/photo-1562630426-5942d5363820?auto=format&fit=crop&w=1200&q=80"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Seabees_Build_Tension_Fabric_Structure_%285022807%29.jpg/1280px-Seabees_Build_Tension_Fabric_Structure_%285022807%29.jpg"
 author: "Equipe MDO Floripa"
 published: true
 featured: false

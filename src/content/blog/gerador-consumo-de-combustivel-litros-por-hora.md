@@ -3,7 +3,7 @@ title: Quanto o gerador consome de combustível por hora? Tabela por carga e aut
 excerpt: Veja quantos litros por hora um gerador a gasolina ou diesel gasta,
   como a carga muda o consumo e como calcular quanto tempo o tanque dura.
 category: Manutencao de Equipamentos
-image: https://images.pexels.com/photos/18816918/pexels-photo-18816918.jpeg
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/100th_ARW_refuels_5th_BW_B52_%288426458%29.jpg/1280px-100th_ARW_refuels_5th_BW_B52_%288426458%29.jpg"
 author: Equipe MDO Floripa
 published: true
 featured: false

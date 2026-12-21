@@ -4,7 +4,7 @@ excerpt: Veja as diferenças reais entre lavadora elétrica e a gasolina em
   mobilidade, ruído, ventilação e tipo de serviço, e descubra qual combina
   com sua obra, fachada ou limpeza pós-reforma.
 category: Limpeza
-image: https://images.unsplash.com/photo-1707897283710-4beef9a1b066?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/US_Navy_030816-N-7293M-011_Steelworker_3rd_Class_Aaron_Killingbeck%2C_from_New_Castle%2C_Ind.%2C_prepares_a_pressure_washer_to_blast_grime_off_the_walls_of_the_Christian_Servicemen%27s_Center_in_Maite%2C_Guam.jpg/1280px-thumbnail.jpg"
 author: Equipe MDO Floripa
 published: true
 featured: false
