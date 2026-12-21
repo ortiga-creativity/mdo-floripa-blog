@@ -68,7 +68,7 @@ export default function ContactForm() {
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
       {status === 'error' && (
         <div className="form-error-banner">
-          Erro ao enviar mensagem. Tente novamente ou ligue para (11) 4000-0000.
+          Erro ao enviar mensagem. Tente novamente ou ligue para (48) 99612-6565.
         </div>
       )}
       <div className="form-row">
@@ -105,7 +105,7 @@ export default function ContactForm() {
             type="tel"
             value={form.phone}
             onChange={e => update('phone', e.target.value)}
-            placeholder="(11) 99999-9999"
+            placeholder="(48) 99999-9999"
           />
         </div>
         <div className="form-group">

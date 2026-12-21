@@ -1,0 +1,50 @@
+---
+import PaginaTexto from '../components/PaginaTexto.astro';
+import siteSettings from '../content/settings/site.json';
+---
+
+<PaginaTexto
+  nome="Política de Privacidade"
+  titulo="Política de Privacidade"
+  descricao="Quais dados o blog da MDO Floripa coleta, para que são usados e como você pode exercer seus direitos."
+>
+  <p><strong>Última atualização:</strong> 21 de dezembro de 2026.</p>
+  <p>Este blog (locacaoequipamentos.blog.br) é mantido pela MDO Floripa — Mestre da Obra Locações, {siteSettings.address}. Esta política segue a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).</p>
+
+  <h2>Dados que você nos envia</h2>
+  <ul>
+    <li><strong>Formulário de contato:</strong> nome, e-mail, assunto, mensagem e, se você quiser, telefone. Usamos esses dados para responder e atender o seu pedido. Eles ficam armazenados em um serviço de banco de dados contratado (Supabase).</li>
+    <li><strong>WhatsApp, telefone e e-mail:</strong> ao falar conosco por esses canais, recebemos os dados e as mensagens que você enviar. O WhatsApp tem a própria política de privacidade.</li>
+  </ul>
+
+  <h2>Dados coletados durante a navegação</h2>
+  <ul>
+    <li><strong>Google Analytics:</strong> usamos para saber quais páginas são visitadas e como o blog é usado. Ele utiliza cookies e coleta informações como páginas acessadas, tipo de aparelho, navegador e localização aproximada.</li>
+    <li><strong>Hospedagem e segurança:</strong> o site é entregue pela Cloudflare, que processa dados técnicos, como o endereço IP, para exibir as páginas e protegê-las.</li>
+    <li><strong>Imagens de terceiros:</strong> parte das fotos é carregada diretamente do Pexels e do Unsplash, que recebem dados técnicos do seu acesso.</li>
+  </ul>
+
+  <h2>Publicidade (Google AdSense)</h2>
+  <p>O blog pode exibir anúncios do Google AdSense. Nesse caso:</p>
+  <ul>
+    <li>fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores a este e a outros sites;</li>
+    <li>os cookies de publicidade permitem que o Google e seus parceiros exibam anúncios com base nas suas visitas;</li>
+    <li>terceiros podem gravar e ler cookies no seu navegador, ou usar web beacons e o endereço IP, ao exibir anúncios.</li>
+  </ul>
+  <p>Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">configurações de anúncios do Google</a>. Saiba também <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener noreferrer">como o Google usa informações de sites parceiros</a>.</p>
+
+  <h2>Cookies</h2>
+  <p>Cookies são pequenos arquivos gravados no seu navegador. Você pode bloqueá-los ou apagá-los nas configurações do navegador. O conteúdo do blog continua disponível, mas alguns serviços podem funcionar de forma diferente.</p>
+
+  <h2>Compartilhamento</h2>
+  <p>Não vendemos seus dados. Eles são compartilhados com os fornecedores citados acima, na medida necessária para o funcionamento do site e do atendimento, ou quando a lei exigir. Alguns desses fornecedores podem tratar dados fora do Brasil.</p>
+
+  <h2>Por quanto tempo guardamos</h2>
+  <p>Guardamos os dados de contato pelo tempo necessário para atender o seu pedido e cumprir obrigações legais. Depois disso, eles podem ser excluídos.</p>
+
+  <h2>Seus direitos</h2>
+  <p>Pela LGPD, você pode pedir a confirmação do tratamento, o acesso, a correção, a anonimização, a portabilidade ou a exclusão dos seus dados, saber com quem eles foram compartilhados e retirar um consentimento. Para isso, escreva para <a href={`mailto:${siteSettings.contactEmail}`}>{siteSettings.contactEmail}</a>.</p>
+
+  <h2>Mudanças nesta política</h2>
+  <p>Podemos atualizar este texto quando o site ou a lei mudarem. A data no topo indica a versão em vigor.</p>
+</PaginaTexto>

@@ -1,0 +1,35 @@
+---
+import PaginaTexto from '../components/PaginaTexto.astro';
+import siteSettings from '../content/settings/site.json';
+---
+
+<PaginaTexto
+  nome="Sobre"
+  titulo="Sobre a MDO Floripa"
+  descricao="Quem mantém este blog, o que você encontra aqui e como falar com a gente."
+>
+  <h2>Quem somos</h2>
+  <p>A MDO Floripa é a unidade de Florianópolis da Mestre da Obra Locações. Alugamos equipamentos para construção, reforma, pintura e limpeza e oferecemos <a href="/assessoria/">assessoria de obras e reformas</a>. Veja o <a href={siteSettings.catalogUrl} target="_blank" rel="noopener noreferrer">catálogo de equipamentos</a>.</p>
+
+  <h2>Por que este blog existe</h2>
+  <p>Quem aluga um equipamento costuma ter dúvidas práticas: qual modelo escolher, quanto material comprar, como usar com segurança. O blog reúne essas respostas, com atenção ao que pesa em Florianópolis, como chuva de verão, umidade e maresia.</p>
+
+  <h2>O que você encontra aqui</h2>
+  <ul>
+    <li>Guias sobre <a href="/blog/categoria/Construcao/">construção</a>, <a href="/blog/categoria/Pintura/">pintura</a>, <a href="/blog/categoria/Manutencao%20de%20Equipamentos/">manutenção de equipamentos</a> e <a href="/blog/categoria/Limpeza/">limpeza</a>;</li>
+    <li><a href="/ferramentas/">Calculadoras</a> para estimar materiais e equipamentos;</li>
+    <li>Páginas reunindo os conteúdos <a href="/equipamentos/">por equipamento</a>.</li>
+  </ul>
+
+  <h2>Sobre o conteúdo</h2>
+  <p>Os artigos são publicados em nome da Equipe MDO Floripa e têm caráter informativo. Eles não substituem a avaliação de um profissional habilitado, principalmente em serviços de estrutura, elétrica e trabalho em altura. Siga sempre o manual do equipamento e as orientações do fabricante.</p>
+  <p>Encontrou um erro ou quer sugerir um tema? <a href="/fale-conosco/">Fale com a gente</a>.</p>
+
+  <h2>Onde estamos</h2>
+  <ul>
+    <li><strong>Endereço:</strong> {siteSettings.address}</li>
+    <li><strong>Telefone / WhatsApp:</strong> <a href={`https://wa.me/${siteSettings.whatsappNumber}`} target="_blank" rel="noopener noreferrer">{siteSettings.contactPhone}</a></li>
+    <li><strong>E-mail:</strong> <a href={`mailto:${siteSettings.contactEmail}`}>{siteSettings.contactEmail}</a></li>
+    <li><strong>Horário:</strong> {siteSettings.hoursWeekday} · {siteSettings.hoursFriday}</li>
+  </ul>
+</PaginaTexto>
