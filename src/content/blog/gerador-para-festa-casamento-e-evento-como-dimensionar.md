@@ -4,7 +4,7 @@ excerpt: "Veja como calcular o gerador para festa, casamento, réveillon e event
   ao ar livre: soma de cargas, fator de demanda, pico de partida, folga e
   cuidados de segurança."
 category: Manutencao de Equipamentos
-image: https://pixabay.com/images/download/is463940-generator-5476642_1920.jpg
+image: https://as2.ftcdn.net/v2/jpg/05/50/42/01/1000_F_550420159_I9GbMxEPzrgwifZSqxrk6ekWjvmUoFFr.jpg
 author: Equipe MDO Floripa
 published: true
 featured: false
