@@ -1,22 +1,36 @@
 ---
-title: "Andaime fachadeiro, multidirecional, tubular ou de cavalete: qual usar em cada obra"
-excerpt: "Cada tipo de andaime serve a um trabalho. Veja as diferenças entre fachadeiro, multidirecional, tubular e cavalete, quando escolher cada um e o que perguntar antes de alugar."
-category: "Construcao"
-author: "Equipe MDO Floripa"
+title: "Andaime fachadeiro, multidirecional, tubular ou de cavalete: qual usar
+  em cada obra"
+excerpt: Cada tipo de andaime serve a um trabalho. Veja as diferenças entre
+  fachadeiro, multidirecional, tubular e cavalete, quando escolher cada um e o
+  que perguntar antes de alugar.
+category: Construcao
+image: https://images.pexels.com/photos/33998571/pexels-photo-33998571.jpeg
+author: Equipe MDO Floripa
 published: true
 featured: false
-pubDate: "2026-12-29"
+pubDate: 2026-12-29
 faq:
-  - q: "Qual andaime é o mais usado para pintar a fachada de uma casa ou sobrado?"
-    a: "O fachadeiro costuma ser a escolha mais comum para fachadas retas, porque monta rápido com painéis prontos. Se a fachada tem recuos, sacadas ou formato irregular, o multidirecional se adapta melhor."
-  - q: "Andaime de cavalete serve para trabalhar do lado de fora?"
-    a: "Em geral é indicado para trabalhos internos e em pouca altura, sobre piso firme e nivelado. Para fachada ou altura maior, use um sistema com travamento e guarda-corpo adequado."
-  - q: "O andaime multidirecional serve só para escorar laje?"
-    a: "Não. Ele é usado também como andaime de acesso e plataforma de trabalho, além de escoramento. O que muda é a montagem e o projeto, que devem seguir o fim a que se destina."
-  - q: "Preciso de projeto ou engenheiro para montar o andaime?"
-    a: "Depende do tipo, da altura e da configuração. Em estruturas mais altas ou fora do padrão do fabricante, a NR-18 exige projeto e responsável técnico. Veja o artigo sobre o tema e confirme com a locadora."
-  - q: "Quem deve montar o andaime alugado?"
-    a: "A montagem deve ser feita por pessoa treinada, seguindo o manual do fabricante. Pergunte à locadora o que está incluso e confirme o treinamento de quem vai montar e usar."
+  - q: Qual andaime é o mais usado para pintar a fachada de uma casa ou sobrado?
+    a: O fachadeiro costuma ser a escolha mais comum para fachadas retas, porque
+      monta rápido com painéis prontos. Se a fachada tem recuos, sacadas ou
+      formato irregular, o multidirecional se adapta melhor.
+  - q: Andaime de cavalete serve para trabalhar do lado de fora?
+    a: Em geral é indicado para trabalhos internos e em pouca altura, sobre piso
+      firme e nivelado. Para fachada ou altura maior, use um sistema com
+      travamento e guarda-corpo adequado.
+  - q: O andaime multidirecional serve só para escorar laje?
+    a: Não. Ele é usado também como andaime de acesso e plataforma de trabalho, além
+      de escoramento. O que muda é a montagem e o projeto, que devem seguir o
+      fim a que se destina.
+  - q: Preciso de projeto ou engenheiro para montar o andaime?
+    a: Depende do tipo, da altura e da configuração. Em estruturas mais altas ou
+      fora do padrão do fabricante, a NR-18 exige projeto e responsável técnico.
+      Veja o artigo sobre o tema e confirme com a locadora.
+  - q: Quem deve montar o andaime alugado?
+    a: A montagem deve ser feita por pessoa treinada, seguindo o manual do
+      fabricante. Pergunte à locadora o que está incluso e confirme o
+      treinamento de quem vai montar e usar.
 ---
 <div class="quick-answer"><p><strong>Resposta rápida:</strong> para <strong>fachada reta, o fachadeiro</strong> é o mais prático; para <strong>formas irregulares ou escoramento, o multidirecional</strong>; para <strong>trabalhos internos em pouca altura, o cavalete</strong>; e o <strong>tubular</strong> (tubo e braçadeira) resolve geometrias que os sistemas prontos não alcançam. A escolha certa depende da altura, do formato da obra e de quanto tempo você tem para montar.</p></div>
 <p>Quem vai alugar andaime pela primeira vez costuma ouvir quatro nomes e não sabe a diferença. Escolher o tipo errado custa tempo na montagem e, pior, pode comprometer a segurança de quem trabalha em altura. Este guia compara os quatro modelos mais comuns em obras e reformas residenciais.</p>
