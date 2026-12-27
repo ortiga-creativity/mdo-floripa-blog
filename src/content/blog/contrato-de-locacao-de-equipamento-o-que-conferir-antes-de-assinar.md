@@ -1,24 +1,37 @@
 ---
 title: "Contrato de locação de equipamento de obra: o que conferir antes de assinar"
-excerpt: "Prazo, estado do equipamento, quem paga o quê em caso de dano, combustível, manutenção e devolução. Veja os pontos que o contrato precisa deixar claros para evitar surpresa."
-category: "Construcao"
-author: "Equipe MDO Floripa"
+excerpt: Prazo, estado do equipamento, quem paga o quê em caso de dano,
+  combustível, manutenção e devolução. Veja os pontos que o contrato precisa
+  deixar claros para evitar surpresa.
+category: Construcao
+image: https://images.pexels.com/photos/8441788/pexels-photo-8441788.jpeg
+author: Equipe MDO Floripa
 published: true
 featured: false
-pubDate: "2027-01-04"
+pubDate: 2027-01-04
 faq:
-  - q: "Todo aluguel de equipamento precisa de contrato por escrito?"
-    a: "Registrar por escrito é sempre a melhor prática, mesmo em locações curtas. O documento (contrato, ordem de serviço ou termo de retirada) mostra o que foi combinado e protege os dois lados."
-  - q: "O que acontece se o equipamento quebrar durante o uso?"
-    a: "Depende do que o contrato prevê e da causa. Defeito do equipamento costuma ser responsabilidade da locadora; dano por mau uso costuma ser do locatário. Por isso a descrição do estado na retirada e as regras de responsabilidade precisam estar claras."
-  - q: "Preciso conferir o equipamento na retirada mesmo com pressa?"
-    a: "Sim. Teste o funcionamento, confira acessórios e registre o estado com fotos ou no termo de retirada. É isso que diferencia um defeito anterior de um dano causado durante o uso."
-  - q: "Quem paga o combustível do gerador ou da lavadora a gasolina?"
-    a: "Normalmente o locatário, mas o combinado deve constar no contrato, assim como o nível em que o equipamento deve ser devolvido."
-  - q: "Posso passar o equipamento alugado para outra pessoa usar?"
-    a: "Só se o contrato permitir. Em geral, quem assina é responsável pelo uso, e o equipamento deve ser operado por pessoas habilitadas e orientadas."
-  - q: "E se eu precisar de mais dias do que o previsto?"
-    a: "Avise a locadora antes do vencimento. Prorrogação depende de disponibilidade, e as condições devem constar no contrato."
+  - q: Todo aluguel de equipamento precisa de contrato por escrito?
+    a: Registrar por escrito é sempre a melhor prática, mesmo em locações curtas. O
+      documento (contrato, ordem de serviço ou termo de retirada) mostra o que
+      foi combinado e protege os dois lados.
+  - q: O que acontece se o equipamento quebrar durante o uso?
+    a: Depende do que o contrato prevê e da causa. Defeito do equipamento costuma
+      ser responsabilidade da locadora; dano por mau uso costuma ser do
+      locatário. Por isso a descrição do estado na retirada e as regras de
+      responsabilidade precisam estar claras.
+  - q: Preciso conferir o equipamento na retirada mesmo com pressa?
+    a: Sim. Teste o funcionamento, confira acessórios e registre o estado com fotos
+      ou no termo de retirada. É isso que diferencia um defeito anterior de um
+      dano causado durante o uso.
+  - q: Quem paga o combustível do gerador ou da lavadora a gasolina?
+    a: Normalmente o locatário, mas o combinado deve constar no contrato, assim como
+      o nível em que o equipamento deve ser devolvido.
+  - q: Posso passar o equipamento alugado para outra pessoa usar?
+    a: Só se o contrato permitir. Em geral, quem assina é responsável pelo uso, e o
+      equipamento deve ser operado por pessoas habilitadas e orientadas.
+  - q: E se eu precisar de mais dias do que o previsto?
+    a: Avise a locadora antes do vencimento. Prorrogação depende de disponibilidade,
+      e as condições devem constar no contrato.
 ---
 <div class="quick-answer"><p><strong>Resposta rápida:</strong> antes de assinar, confira <strong>quem é cada parte, o que está sendo alugado (com o estado atual), prazo e forma de retirada e devolução, quem responde por danos, o que está incluso (acessórios, combustível, treinamento) e como funciona prorrogação ou cancelamento</strong>. Tudo o que foi combinado de palavra deve estar no papel.</p></div>
 <p>A maior parte dos problemas em locação de equipamento não nasce de má-fé: nasce de uma combinação que ninguém escreveu. Um disco de corte que sumiu, um tanque devolvido vazio, uma diária a mais que ninguém entendeu. Um contrato claro resolve isso antes de virar discussão.</p>
