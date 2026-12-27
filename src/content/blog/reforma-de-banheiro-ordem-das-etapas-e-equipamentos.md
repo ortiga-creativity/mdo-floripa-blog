@@ -1,22 +1,36 @@
 ---
-title: "Reforma de banheiro: ordem das etapas, impermeabilização e equipamentos de cada fase"
-excerpt: "Quebra, hidráulica, caimento, impermeabilização, revestimento e rejunte: veja a ordem certa da reforma de banheiro, os cuidados em cada fase e quais equipamentos poupam trabalho."
-category: "Construcao"
-author: "Equipe MDO Floripa"
+title: "Reforma de banheiro: ordem das etapas, impermeabilização e equipamentos
+  de cada fase"
+excerpt: "Quebra, hidráulica, caimento, impermeabilização, revestimento e
+  rejunte: veja a ordem certa da reforma de banheiro, os cuidados em cada fase e
+  quais equipamentos poupam trabalho."
+category: Construcao
+image: https://images.pexels.com/photos/38076239/pexels-photo-38076239.jpeg
+author: Equipe MDO Floripa
 published: true
 featured: false
-pubDate: "2027-01-06"
+pubDate: 2027-01-06
 faq:
-  - q: "Quanto tempo leva uma reforma de banheiro?"
-    a: "Depende do tamanho, do que será trocado e da secagem de cada etapa. Impermeabilização, contrapiso e rejunte têm tempos de cura que não devem ser encurtados. Peça um cronograma por etapa ao profissional."
-  - q: "Posso assentar o piso novo por cima do antigo?"
-    a: "Em alguns casos, sim, desde que o piso antigo esteja firme e aderido, sem peças ocas. Mas a altura final aumenta e a impermeabilização continua necessária. Avalie com um profissional."
-  - q: "A impermeabilização é obrigatória?"
-    a: "É uma etapa essencial em áreas molhadas. Sem ela, a umidade pode atingir a laje e os vizinhos. Siga o sistema e a espessura indicados pelo fabricante e faça o teste de estanqueidade."
-  - q: "O que é o teste de estanqueidade?"
-    a: "É encher a área impermeabilizada com água por um período, em geral por vários dias, e conferir se há vazamento antes de revestir. Siga o prazo indicado pelo fabricante do sistema."
-  - q: "Qual equipamento mais ajuda numa reforma de banheiro?"
-    a: "O martelete para a demolição de piso e revestimento, a serra mármore para cortar porcelanato e, conforme o caso, andaime ou escora. Para a limpeza, uma lavadora ajuda nas áreas externas."
+  - q: Quanto tempo leva uma reforma de banheiro?
+    a: Depende do tamanho, do que será trocado e da secagem de cada etapa.
+      Impermeabilização, contrapiso e rejunte têm tempos de cura que não devem
+      ser encurtados. Peça um cronograma por etapa ao profissional.
+  - q: Posso assentar o piso novo por cima do antigo?
+    a: Em alguns casos, sim, desde que o piso antigo esteja firme e aderido, sem
+      peças ocas. Mas a altura final aumenta e a impermeabilização continua
+      necessária. Avalie com um profissional.
+  - q: A impermeabilização é obrigatória?
+    a: É uma etapa essencial em áreas molhadas. Sem ela, a umidade pode atingir a
+      laje e os vizinhos. Siga o sistema e a espessura indicados pelo fabricante
+      e faça o teste de estanqueidade.
+  - q: O que é o teste de estanqueidade?
+    a: É encher a área impermeabilizada com água por um período, em geral por vários
+      dias, e conferir se há vazamento antes de revestir. Siga o prazo indicado
+      pelo fabricante do sistema.
+  - q: Qual equipamento mais ajuda numa reforma de banheiro?
+    a: O martelete para a demolição de piso e revestimento, a serra mármore para
+      cortar porcelanato e, conforme o caso, andaime ou escora. Para a limpeza,
+      uma lavadora ajuda nas áreas externas.
 ---
 <div class="quick-answer"><p><strong>Resposta rápida:</strong> a ordem é <strong>proteção e demolição, instalações (hidráulica e elétrica), contrapiso com caimento, impermeabilização com teste, revestimento, rejunte e, por último, louças e metais</strong>. Pular ou apressar a impermeabilização é o erro mais caro, porque o problema aparece depois de tudo pronto.</p></div>
 <p>Banheiro é o ambiente pequeno que mais dá retrabalho: tem água, ralo, caimento, revestimentos e muitas instalações em poucos metros. Seguir a ordem correta evita quebrar o que acabou de ficar pronto. Este guia complementa o artigo geral sobre <a href="/blog/ordem-das-etapas-da-reforma-e-equipamentos-de-cada-fase/">a ordem das etapas da reforma</a>.</p>
